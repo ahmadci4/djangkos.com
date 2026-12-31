@@ -94,7 +94,7 @@
         .hero-subtitle { font-size: 1.2rem; letter-spacing: 2px; color: var(--text-light); margin-bottom: 5px; font-weight: 600; }
         .hero h1 { font-size: 4rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; text-shadow: 0 10px 30px rgba(0,0,0,0.8); } .hero h1 .script-font { font-family: 'Dancing Script', cursive; color: var(--accent-yellow); font-size: 5rem; display: block; margin-top: -10px; margin-bottom: 10px; font-weight: 700; }
         .hero p.desc { font-size: 1.1rem; margin-bottom: 40px; color: var(--text-light); max-width: 700px; margin-left: auto; margin-right: auto; text-shadow: 0 2px 4px rgba(0,0,0,0.8); font-weight: 500;}
-        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; align-items: center;}
+        .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; align-items: center; margin-top: 15px;}
         
         #promo-popup-modal { z-index: 10001; } #promo-popup-modal .modal-content { max-width: 500px; background: transparent; border: none; box-shadow: none; overflow: visible; padding: 15px;} #promo-popup-modal .modal-close { right: 0; top: 0; background: #ff4757; box-shadow: 0 4px 10px rgba(0,0,0,0.5); z-index: 20;} #promo-img-display { width: 100%; border-radius: 12px; box-shadow: 0 15px 30px rgba(0,0,0,0.6); object-fit: cover; }
         
@@ -199,7 +199,7 @@
         <div class="container">
             <a href="#" class="logo">
                 <img src="images/logo-djangkos.jpg" alt="Logo" class="edit-img" data-id="main-logo-img" style="height: 40px; width: 40px; border-radius: 50%; object-fit: cover;" onerror="this.src='https://via.placeholder.com/40?text=D'">
-                <span class="edit-txt" data-id="nav-brand">DJANGKOS.COM<span style="color:var(--accent-yellow)"></span>
+                <span class="edit-txt" data-id="nav-brand">DJANGKOS.COM</span>
             </a>
             <button class="hamburger" id="hamburger">
                 <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -211,6 +211,7 @@
                 <a href="#pengumuman" class="edit-txt" data-id="nav-6">Info</a>
                 <a href="#edukasi" class="edit-txt" data-id="nav-2">SIPLAH</a>
                 <a href="#layanan" class="edit-txt" data-id="nav-3">Layanan</a>
+                <a href="javascript:void(0)" onclick="openPdfModal()" class="edit-txt" data-id="nav-pdf">Tools PDF</a>
                 <a href="#tentang" class="edit-txt" data-id="nav-4">Tentang Kami</a>
                 <a href="#blog" class="edit-txt" data-id="nav-7">Blog</a>
                 <a href="javascript:void(0)" onclick="openPortalModal()" style="color: var(--accent-yellow); font-weight: bold;">Cek Tagihan</a>
@@ -228,15 +229,15 @@
                     <span class="script-font">Terlengkap</span>
                     SE-KECAMATAN BAYAN
                 </h1>
-                <a style="color: var(--accent-yellow); font-weight: bold;">Mitra resmi pengadaan, percetakan, dan solusi digital kreatif terlengkap. Tangan pertama, proses cepat, desain profesional</a>
+                <p style="color: var(--accent-yellow); font-weight: bold; margin-bottom: 20px;">Mitra resmi pengadaan, percetakan, dan solusi digital kreatif terlengkap. Tangan pertama, proses cepat, desain profesional</p>
                 
                 <div class="hero-btns">
                     <a href="#layanan" class="btn btn-primary edit-txt" data-id="btn-lihat-layanan">Lihat Layanan</a>
+                    <button type="button" onclick="openPdfModal()" class="btn btn-outline">Buka Tools PDF Gratis</button>
                 </div>
                 <div class="hero-btns">
                     <a href="#kontak" class="btn btn-outline edit-txt" data-id="btn-pelajari-siplah">Instansi/sekolah yg sudah berlangganan SIPLah dan Inaproc di kami</a>
                 </div>
-                
             </div>
         </div>
     </section>
@@ -285,8 +286,8 @@
                 <div class="edu-card reveal">
                     <img class="edu-logo glow-logo edit-img" data-id="logo-inaproc" src="images/logo-inaproc.jpg" alt="Logo INAPROC" onerror="this.src='https://images.unsplash.com/photo-1554774853-719586f82d77?auto=format&fit=crop&q=80&w=300&h=100'">
                     <h3 class="edit-txt" data-id="ina-title">Apa Itu INAPROC?</h3>
-                    <p class="edit-txt" data-id="sip-desc" style="flex-grow: 1;">Sistem Informasi Pengadaan Sekolah resmi dari Kemendikbudristek untuk memfasilitasi sekolah dalam berbelanja kebutuhan menggunakan dana BOS secara elektronik, aman, transparan, dan terpercaya.</p>
-                    <a href="https://katalog.inaproc.id/jaelani-l91u" target="_blank" class="btn btn-primary edit-txt" data-id="sip-btn" style="margin-top: 15px; font-size: 0.9rem;">Kunjungi Toko INAPROC</a>
+                    <p class="edit-txt" data-id="ina-desc" style="flex-grow: 1;">Sistem Pengadaan Secara Elektronik (SPSE) nasional untuk memfasilitasi instansi pemerintah dan desa dalam berbelanja barang/jasa secara elektronik, aman, transparan, dan terpercaya.</p>
+                    <a href="https://katalog.inaproc.id/jaelani-l91u" target="_blank" class="btn btn-primary edit-txt" data-id="ina-btn" style="margin-top: 15px; font-size: 0.9rem;">Kunjungi Toko INAPROC</a>
                 </div>
             </div>
         </div>
@@ -312,17 +313,33 @@
             </div>
         </div>
     </section>
-    
+
+    <!-- Section Bonus Aplikasi PDF (Tetap di dalam djangkos.com) -->
+    <section id="tools-pdf" class="section-padding" style="background: rgba(0, 0, 0, 0.15); border-top: 1px solid rgba(255,255,255,0.05);">
         <div class="container">
-            <div class="section-title reveal">
-                <h2 class="edit-txt" data-id="srv-title">BONUS.. APLIKASI PENGOLAHAN PDF</h2>
-                <p class="edit-txt" data-id="srv-subtitle">Bebas digunakan siapapun secaragratis tis tis</p>
+            <div class="section-title reveal" style="margin-bottom: 35px;">
+                <h2 class="edit-txt" data-id="pdf-sec-title">Bonus Aplikasi PDF</h2>
+                <p class="edit-txt" data-id="pdf-sec-subtitle">Gabung, pisah, ubah gambar ke PDF, dan atur halaman — 100% gratis tanpa upload server.</p>
             </div>
-          <div class="edu-card reveal">
-          <a href="pdf.html" class="btn btn-primary edit-txt"  style="margin-top: 15px; font-size: 0.9rem;">PENGOLAHAN PDF</a>
-          </div>
+
+            <div class="edu-card reveal" style="max-width: 720px; margin: 0 auto; text-align: center;">
+                <div style="width: 64px; height: 64px; margin: 0 auto 15px; border-radius: 16px; background: rgba(250, 204, 21, 0.15); display: flex; align-items: center; justify-content: center; border: 1px solid rgba(250, 204, 21, 0.35);">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#FACC15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                    </svg>
+                </div>
+                <h3 class="edit-txt" data-id="pdf-card-title">Djangkos PDF</h3>
+                <p class="edit-txt" data-id="pdf-card-desc">Semua proses dilakukan langsung di browser Anda (aman &amp; tanpa batas ukuran file). Langsung terbuka di halaman ini tanpa keluar dari Djangkos.com.</p>
+                <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 10px;">
+                    <button type="button" onclick="openPdfModal()" class="btn btn-primary edit-txt" data-id="pdf-btn-open">Buka Djangkos PDF</button>
+                    <a href="inspiration.html" class="btn btn-outline edit-txt" data-id="pdf-btn-insp">More Inspiration</a>
+                </div>
+            </div>
         </div>
-      <a href="inspiration.html" class="btn btn-primary edit-txt" style="margin-center: 15px; font-size: 0.9rem;">MORE INSPIRATION</a>
+    </section>
 
     <section id="tentang" class="section-padding" style="background: rgba(0,0,0,0.1);">
         <div class="container glass-box reveal">
@@ -571,10 +588,10 @@
             <img class="modal-header-img edit-img" data-id="m10-img" src="images/edit-video.jpg" onerror="this.src='https://images.unsplash.com/photo-1554774853-719586f82d77?auto=format&fit=crop&q=80&w=600'">
             <div class="modal-body">
                 <h2 class="modal-title edit-txt" data-id="m10-title">Video Editing</h2>
-                <p class="modal-desc edit-txt" data-id="m10-desc">Jasa Pengeditan Video  Druasi 5-10 Menit</p>
+                <p class="modal-desc edit-txt" data-id="m10-desc">Jasa Pengeditan Video Durasi 5-10 Menit</p>
                 <div class="sub-item-list">
                     <div class="sub-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="edit-txt" style="flex-grow:1;" data-id="c10-i1">Harga Rp.500.000 (durasi 1-5 menit)</span></div>
-                    <div class="sub-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="edit-txt" style="flex-grow:1;" data-id="c10-i2">Harga Rp.1.000.000 (durasi 6-10) </span></div>
+                    <div class="sub-item"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="edit-txt" style="flex-grow:1;" data-id="c10-i2">Harga Rp.1.000.000 (durasi 6-10)</span></div>
                 </div>
             </div>
         </div>
@@ -819,7 +836,44 @@
         <button id="exit-btn" class="exit-btn">Keluar</button>
     </div>
 
+    <!-- Modal Fullscreen Djangkos PDF (Tetap di dalam djangkos.com) -->
+    <div id="pdf-tool-modal" class="modal-overlay" style="z-index: 10002; padding: 12px;">
+        <div style="background: #0f172a; border: 1px solid rgba(255,255,255,0.15); width: 100%; max-width: 1400px; height: 92vh; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 25px 60px rgba(0,0,0,0.8);">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; background: #061A3A; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <img src="images/logo-djangkos.jpg" alt="Logo" style="width: 28px; height: 28px; border-radius: 50%; object-fit: cover;" onerror="this.style.display='none'">
+                    <span style="font-weight: 700; color: #FACC15; font-size: 1rem;">Djangkos PDF</span>
+                    <span style="font-size: 0.75rem; color: #A5C8FD;">(djangkos.com)</span>
+                </div>
+                <button type="button" onclick="closePdfModal()" style="background: #ff4757; color: #fff; border: none; padding: 6px 14px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.85rem;">
+                    &larr; Kembali ke Beranda
+                </button>
+            </div>
+            <iframe id="pdf-tool-iframe" src="" style="width: 100%; flex: 1; border: none; background: #f8fafc;"></iframe>
+        </div>
+    </div>
+
     <script>
+        window.openPdfModal = function() {
+            const modal = document.getElementById('pdf-tool-modal');
+            const iframe = document.getElementById('pdf-tool-iframe');
+            if (!iframe.getAttribute('src')) {
+                iframe.setAttribute('src', 'pdf.html');
+            }
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            history.pushState({ pdfOpen: true }, "", "#djangkos-pdf");
+        };
+
+        window.closePdfModal = function() {
+            const modal = document.getElementById('pdf-tool-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            if (window.location.hash === '#djangkos-pdf') {
+                history.back();
+            }
+        };
+
         function openContentModal(contentId) {
             const modalBody = document.getElementById('modal-dynamic-content');
             const targetElement = document.getElementById(contentId);
@@ -847,10 +901,21 @@
             if (document.getElementById('service-modal')?.classList.contains('active')) closeServiceModalOnly();
             if (document.getElementById('portal-modal')?.classList.contains('active')) closePortalModal();
             if (document.getElementById('receipt-modal')?.classList.contains('active')) closeReceiptModal();
+            const pdfModal = document.getElementById('pdf-tool-modal');
+            if (pdfModal && pdfModal.classList.contains('active')) {
+                pdfModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
         });
 
         window.onclick = function(event) {
-            if (event.target.classList.contains('modal-overlay') && event.target.id !== 'promo-popup-modal') { history.back(); }
+            if (event.target.classList.contains('modal-overlay') && event.target.id !== 'promo-popup-modal') {
+                if (event.target.id === 'pdf-tool-modal') {
+                    closePdfModal();
+                } else {
+                    history.back();
+                }
+            }
         }
 
         const hamburger = document.getElementById('hamburger');
