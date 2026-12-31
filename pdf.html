@@ -44,39 +44,17 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
   <style>
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-    }
-    .sortable-ghost {
-      opacity: 0.4;
-      transform: scale(0.98);
-      border-color: #6366f1 !important;
-    }
-    .dropzone-active {
-      border-color: #6366f1 !important;
-      background-color: rgba(99, 102, 241, 0.08) !important;
-      transform: scale(1.01);
-    }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.3);
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(100, 116, 139, 0.5);
-    }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .sortable-ghost { opacity: 0.4; transform: scale(0.98); border-color: #6366f1 !important; }
+    .dropzone-active { border-color: #6366f1 !important; background-color: rgba(99, 102, 241, 0.08) !important; transform: scale(1.01); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.5); }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
 
-  <!-- Decorative Background Gradient -->
   <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
     <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-indigo-500/15 dark:bg-indigo-500/10 blur-3xl"></div>
     <div class="absolute top-60 -left-40 w-96 h-96 rounded-full bg-violet-500/15 dark:bg-violet-500/10 blur-3xl"></div>
@@ -85,7 +63,6 @@
   <!-- Navbar -->
   <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <!-- Logo & Brand -->
       <button onclick="openTool('home')" class="flex items-center gap-2.5 group focus:outline-none">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
           <i data-lucide="file-stack" class="w-5 h-5"></i>
@@ -102,7 +79,6 @@
         </div>
       </button>
 
-      <!-- Desktop Quick Nav -->
       <nav class="hidden md:flex items-center gap-1">
         <button onclick="openTool('merge')" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="merge">Gabung</button>
         <button onclick="openTool('split')" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="split">Pisah</button>
@@ -110,7 +86,6 @@
         <button onclick="openTool('organize')" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="organize">Atur Halaman</button>
       </nav>
 
-      <!-- Right Controls -->
       <div class="flex items-center gap-2">
         <button onclick="toggleTheme()" id="themeToggleBtn" aria-label="Toggle Dark Mode"
           class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition shadow-sm">
@@ -121,12 +96,10 @@
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
 
-    <!-- ==================== HOME VIEW ==================== -->
+    <!-- HOME VIEW -->
     <section id="view-home" class="space-y-10">
-      <!-- Hero Section -->
       <div class="text-center max-w-3xl mx-auto space-y-5 pt-2 sm:pt-6">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-medium">
           <i data-lucide="shield-check" class="w-4 h-4"></i>
@@ -152,9 +125,7 @@
         </div>
       </div>
 
-      <!-- Tools Grid -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
-        <!-- Card 1: Merge PDF -->
         <button onclick="openTool('merge')" class="group text-left p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 mb-5 group-hover:scale-110 transition-transform">
@@ -171,7 +142,6 @@
           </div>
         </button>
 
-        <!-- Card 2: Split PDF -->
         <button onclick="openTool('split')" class="group text-left p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-violet-400 dark:hover:border-violet-500 shadow-sm hover:shadow-xl hover:shadow-violet-500/10 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 text-white flex items-center justify-center shadow-lg shadow-violet-500/25 mb-5 group-hover:scale-110 transition-transform">
@@ -188,7 +158,6 @@
           </div>
         </button>
 
-        <!-- Card 3: Image to PDF -->
         <button onclick="openTool('img2pdf')" class="group text-left p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-fuchsia-400 dark:hover:border-fuchsia-500 shadow-sm hover:shadow-xl hover:shadow-fuchsia-500/10 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-fuchsia-500 to-pink-600 text-white flex items-center justify-center shadow-lg shadow-fuchsia-500/25 mb-5 group-hover:scale-110 transition-transform">
@@ -205,7 +174,6 @@
           </div>
         </button>
 
-        <!-- Card 4: Organize & Rotate PDF -->
         <button onclick="openTool('organize')" class="group text-left p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-cyan-400 dark:hover:border-cyan-500 shadow-sm hover:shadow-xl hover:shadow-cyan-500/10 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
           <div>
             <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-cyan-500/25 mb-5 group-hover:scale-110 transition-transform">
@@ -224,7 +192,7 @@
       </div>
     </section>
 
-    <!-- ==================== TOOL: MERGE PDF ==================== -->
+    <!-- MERGE PDF -->
     <section id="view-merge" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -241,7 +209,6 @@
         </button>
       </div>
 
-      <!-- Dropzone -->
       <div id="mergeDropzone" onclick="document.getElementById('mergeInput').click()"
         class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-500/5">
         <input type="file" id="mergeInput" accept=".pdf,application/pdf" multiple class="hidden" />
@@ -252,16 +219,12 @@
         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Mendukung banyak file sekaligus &amp; kapasitas besar (tanpa batas upload).</p>
       </div>
 
-      <!-- File List -->
       <div id="mergeListContainer" class="hidden space-y-4">
         <div class="flex items-center justify-between text-sm text-slate-500 dark:text-slate-400 px-1">
           <span id="mergeStats">0 file • 0 halaman • 0 MB</span>
           <span class="flex items-center gap-1 text-xs"><i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i> Geser untuk mengubah urutan</span>
         </div>
-
         <ul id="mergeList" class="space-y-2.5"></ul>
-
-        <!-- Action Bar -->
         <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div class="flex-1">
             <label for="mergeOutputName" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Nama File Hasil</label>
@@ -277,7 +240,7 @@
       </div>
     </section>
 
-    <!-- ==================== TOOL: SPLIT PDF ==================== -->
+    <!-- SPLIT PDF -->
     <section id="view-split" class="hidden space-y-6">
       <div class="flex items-center gap-3">
         <button onclick="openTool('home')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
@@ -289,7 +252,6 @@
         </div>
       </div>
 
-      <!-- Dropzone -->
       <div id="splitDropzone" onclick="document.getElementById('splitInput').click()"
         class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-violet-500 hover:bg-violet-50/40 dark:hover:bg-violet-500/5">
         <input type="file" id="splitInput" accept=".pdf,application/pdf" class="hidden" />
@@ -300,7 +262,6 @@
         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Halaman akan dibaca secara instan di perangkat Anda.</p>
       </div>
 
-      <!-- Split Workspace -->
       <div id="splitWorkspace" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
           <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
@@ -315,7 +276,6 @@
 
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 h-fit">
           <h3 class="font-bold text-base">Mode Pemisahan</h3>
-
           <div class="space-y-2.5">
             <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-violet-400 transition">
               <input type="radio" name="splitMode" value="range" checked class="mt-1 accent-violet-600" onchange="toggleSplitMode()" />
@@ -332,13 +292,11 @@
               </div>
             </label>
           </div>
-
           <div id="splitRangeBox" class="space-y-1.5">
             <label for="splitRangeInput" class="block text-xs font-medium text-slate-500 dark:text-slate-400">Masukkan Halaman (contoh: 1-3, 5, 8-10)</label>
             <input id="splitRangeInput" type="text" placeholder="Contoh: 1-3, 5"
               class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
           </div>
-
           <button onclick="executeSplit()" id="splitExecBtn"
             class="w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 shadow-lg shadow-violet-500/25 transition flex items-center justify-center gap-2">
             <i data-lucide="scissors" class="w-4 h-4"></i>
@@ -348,7 +306,7 @@
       </div>
     </section>
 
-    <!-- ==================== TOOL: IMAGE TO PDF ==================== -->
+    <!-- IMAGE TO PDF -->
     <section id="view-img2pdf" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -365,7 +323,6 @@
         </button>
       </div>
 
-      <!-- Dropzone -->
       <div id="imgDropzone" onclick="document.getElementById('imgInput').click()"
         class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-fuchsia-500 hover:bg-fuchsia-50/40 dark:hover:bg-fuchsia-500/5">
         <input type="file" id="imgInput" accept="image/jpeg,image/png,image/webp" multiple class="hidden" />
@@ -384,10 +341,8 @@
           </div>
           <div id="imgGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
         </div>
-
         <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 h-fit">
           <h3 class="font-bold text-base">Pengaturan Halaman</h3>
-
           <div>
             <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Ukuran Kertas</label>
             <select id="imgPageSize" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
@@ -396,7 +351,6 @@
               <option value="fit">Sesuai Ukuran Gambar (Fit)</option>
             </select>
           </div>
-
           <div>
             <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Orientasi</label>
             <select id="imgOrientation" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
@@ -404,7 +358,6 @@
               <option value="landscape">Landscape (Mendatar)</option>
             </select>
           </div>
-
           <div>
             <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Margin</label>
             <select id="imgMargin" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
@@ -413,13 +366,11 @@
               <option value="40">Besar (40 px)</option>
             </select>
           </div>
-
           <div>
             <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Nama File Hasil</label>
             <input id="imgOutputName" type="text" value="Djangkos-Gambar.pdf"
               class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500" />
           </div>
-
           <button onclick="executeImgToPdf()"
             class="w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-500 hover:to-pink-500 shadow-lg shadow-fuchsia-500/25 transition flex items-center justify-center gap-2">
             <i data-lucide="file-down" class="w-4 h-4"></i>
@@ -429,7 +380,7 @@
       </div>
     </section>
 
-    <!-- ==================== TOOL: ORGANIZE & ROTATE PDF ==================== -->
+    <!-- ORGANIZE & ROTATE PDF -->
     <section id="view-organize" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
@@ -451,7 +402,6 @@
         </div>
       </div>
 
-      <!-- Dropzone -->
       <div id="orgDropzone" onclick="document.getElementById('orgInput').click()"
         class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-cyan-500 hover:bg-cyan-50/40 dark:hover:bg-cyan-500/5">
         <input type="file" id="orgInput" accept=".pdf,application/pdf" class="hidden" />
@@ -462,15 +412,12 @@
         <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Setiap halaman akan dirender menjadi thumbnail yang mudah diatur.</p>
       </div>
 
-      <!-- Organize Grid -->
       <div id="orgWorkspace" class="hidden space-y-5">
         <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
           <span id="orgStats">0 halaman tersisa</span>
           <span class="flex items-center gap-1"><i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i> Seret kartu untuk mengurutkan</span>
         </div>
-
         <div id="orgGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
-
         <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           <div class="flex-1">
             <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Nama File Hasil</label>
@@ -488,7 +435,6 @@
 
   </main>
 
-  <!-- Loading Overlay -->
   <div id="loadingOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 max-w-sm w-full text-center shadow-2xl space-y-4">
       <div class="w-12 h-12 mx-auto rounded-full border-4 border-indigo-200 dark:border-indigo-900 border-t-indigo-600 animate-spin"></div>
@@ -502,10 +448,8 @@
     </div>
   </div>
 
-  <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-  <!-- Footer -->
   <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-6 mt-auto bg-white/50 dark:bg-slate-950/50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
       <span>© 2026 Djangkos PDF — #ToolsPDFTerbaikDiDunia</span>
@@ -516,12 +460,9 @@
     </div>
   </footer>
 
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
-    // Configure PDF.js Worker
     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
-    // Theme Setup
     function initTheme() {
       const saved = localStorage.getItem('djangkos-theme');
       if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -538,7 +479,6 @@
       lucide.createIcons();
     }
 
-    // Navigation
     function openTool(tool) {
       const views = ['home', 'merge', 'split', 'img2pdf', 'organize'];
       views.forEach(v => {
@@ -555,7 +495,6 @@
       lucide.createIcons();
     }
 
-    // Helpers
     function formatBytes(bytes) {
       if (!bytes) return '0 B';
       const k = 1024;
@@ -567,19 +506,12 @@
     function showToast(message, type = 'success') {
       const container = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      const colors = {
-        success: 'bg-emerald-600 text-white',
-        error: 'bg-rose-600 text-white',
-        info: 'bg-indigo-600 text-white'
-      };
+      const colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', info: 'bg-indigo-600 text-white' };
       el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2 ${colors[type] || colors.info}`;
       el.textContent = message;
       container.appendChild(el);
       requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
-      setTimeout(() => {
-        el.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => el.remove(), 300);
-      }, 3200);
+      setTimeout(() => { el.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => el.remove(), 300); }, 3200);
     }
 
     function showLoading(title, subtitle = 'Mohon tunggu sebentar...', percent = 20) {
@@ -594,105 +526,53 @@
       if (subtitle) document.getElementById('loadingSubtitle').textContent = subtitle;
     }
 
-    function hideLoading() {
-      document.getElementById('loadingOverlay').classList.add('hidden');
-    }
+    function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
 
     function downloadBlob(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function bindDropzone(elId, inputId, onFiles) {
       const zone = document.getElementById(elId);
       const input = document.getElementById(inputId);
-
       ['dragenter', 'dragover'].forEach(evt => {
-        zone.addEventListener(evt, e => {
-          e.preventDefault();
-          e.stopPropagation();
-          zone.classList.add('dropzone-active');
-        });
+        zone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); zone.classList.add('dropzone-active'); });
       });
-
       ['dragleave', 'drop'].forEach(evt => {
-        zone.addEventListener(evt, e => {
-          e.preventDefault();
-          e.stopPropagation();
-          zone.classList.remove('dropzone-active');
-        });
+        zone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); zone.classList.remove('dropzone-active'); });
       });
-
-      zone.addEventListener('drop', e => {
-        if (e.dataTransfer.files && e.dataTransfer.files.length) {
-          onFiles(Array.from(e.dataTransfer.files));
-        }
-      });
-
-      input.addEventListener('change', e => {
-        if (e.target.files && e.target.files.length) {
-          onFiles(Array.from(e.target.files));
-          input.value = '';
-        }
-      });
+      zone.addEventListener('drop', e => { if (e.dataTransfer.files && e.dataTransfer.files.length) onFiles(Array.from(e.dataTransfer.files)); });
+      input.addEventListener('change', e => { if (e.target.files && e.target.files.length) { onFiles(Array.from(e.target.files)); input.value = ''; } });
     }
 
-    // ==================== 1. MERGE PDF ====================
-    let mergeFiles = [];
-    let mergeSortable = null;
-
+    // 1. MERGE PDF
+    let mergeFiles = [], mergeSortable = null;
     bindDropzone('mergeDropzone', 'mergeInput', async (files) => {
       const pdfs = files.filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
       if (!pdfs.length) return showToast('Harap pilih file PDF yang valid.', 'error');
-
       showLoading('Membaca file PDF...', `Memuat ${pdfs.length} file`, 25);
       for (let i = 0; i < pdfs.length; i++) {
         const file = pdfs[i];
         try {
           const bytes = await file.arrayBuffer();
           const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
-          mergeFiles.push({
-            id: crypto.randomUUID(),
-            file,
-            name: file.name,
-            size: file.size,
-            pageCount: doc.getPageCount(),
-            bytes
-          });
-        } catch (err) {
-          showToast(`Gagal membaca ${file.name}`, 'error');
-        }
+          mergeFiles.push({ id: crypto.randomUUID(), file, name: file.name, size: file.size, pageCount: doc.getPageCount(), bytes });
+        } catch (err) { showToast(`Gagal membaca ${file.name}`, 'error'); }
         updateLoading(25 + Math.round(((i + 1) / pdfs.length) * 70), `Membaca ${i + 1} dari ${pdfs.length} file`);
       }
-      hideLoading();
-      renderMergeList();
-      showToast(`${pdfs.length} file PDF berhasil ditambahkan!`);
+      hideLoading(); renderMergeList(); showToast(`${pdfs.length} file PDF berhasil ditambahkan!`);
     });
 
     function renderMergeList() {
-      const container = document.getElementById('mergeListContainer');
-      const list = document.getElementById('mergeList');
-      const clearBtn = document.getElementById('mergeClearBtn');
-
-      if (!mergeFiles.length) {
-        container.classList.add('hidden');
-        clearBtn.classList.add('hidden');
-        return;
-      }
-
-      container.classList.remove('hidden');
-      clearBtn.classList.remove('hidden');
-
-      const totalPages = mergeFiles.reduce((s, f) => s + f.pageCount, 0);
-      const totalSize = mergeFiles.reduce((s, f) => s + f.size, 0);
+      const container = document.getElementById('mergeListContainer'), list = document.getElementById('mergeList'), clearBtn = document.getElementById('mergeClearBtn');
+      if (!mergeFiles.length) { container.classList.add('hidden'); clearBtn.classList.add('hidden'); return; }
+      container.classList.remove('hidden'); clearBtn.classList.remove('hidden');
+      const totalPages = mergeFiles.reduce((s, f) => s + f.pageCount, 0), totalSize = mergeFiles.reduce((s, f) => s + f.size, 0);
       document.getElementById('mergeStats').textContent = `${mergeFiles.length} file • ${totalPages} halaman • ${formatBytes(totalSize)}`;
-
       list.innerHTML = mergeFiles.map((item, idx) => `
         <li data-id="${item.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm cursor-grab active:cursor-grabbing hover:border-indigo-300 dark:hover:border-indigo-500/50 transition">
           <div class="flex items-center gap-3 min-w-0">
@@ -706,37 +586,16 @@
           <button onclick="removeMergeFile('${item.id}')" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition shrink-0" title="Hapus">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
-        </li>
-      `).join('');
-
+        </li>`).join('');
       lucide.createIcons();
-
       if (mergeSortable) mergeSortable.destroy();
-      mergeSortable = Sortable.create(list, {
-        animation: 150,
-        ghostClass: 'sortable-ghost',
-        onEnd: () => {
-          const order = Array.from(list.children).map(el => el.dataset.id);
-          mergeFiles = order.map(id => mergeFiles.find(f => f.id === id));
-          renderMergeList();
-        }
-      });
+      mergeSortable = Sortable.create(list, { animation: 150, ghostClass: 'sortable-ghost', onEnd: () => { mergeFiles = Array.from(list.children).map(el => mergeFiles.find(f => f.id === el.dataset.id)); renderMergeList(); } });
     }
-
-    function removeMergeFile(id) {
-      mergeFiles = mergeFiles.filter(f => f.id !== id);
-      renderMergeList();
-    }
-
-    function clearMergeList() {
-      mergeFiles = [];
-      renderMergeList();
-    }
+    function removeMergeFile(id) { mergeFiles = mergeFiles.filter(f => f.id !== id); renderMergeList(); }
+    function clearMergeList() { mergeFiles = []; renderMergeList(); }
 
     async function executeMerge() {
-      if (mergeFiles.length < 2) {
-        return showToast('Tambahkan minimal 2 file PDF untuk digabungkan.', 'info');
-      }
+      if (mergeFiles.length < 2) return showToast('Tambahkan minimal 2 file PDF untuk digabungkan.', 'info');
       showLoading('Menggabungkan PDF...', 'Menyusun dokumen baru...', 10);
       try {
         const mergedPdf = await PDFLib.PDFDocument.create();
@@ -752,105 +611,64 @@
         if (!name.toLowerCase().endsWith('.pdf')) name += '.pdf';
         downloadBlob(new Blob([pdfBytes], { type: 'application/pdf' }), name);
         showToast('Berhasil! File PDF gabungan telah diunduh.');
-      } catch (err) {
-        console.error(err);
-        showToast('Terjadi kesalahan saat menggabungkan PDF.', 'error');
-      } finally {
-        hideLoading();
-      }
+      } catch (err) { showToast('Terjadi kesalahan saat menggabungkan PDF.', 'error'); } finally { hideLoading(); }
     }
 
-    // ==================== 2. SPLIT PDF ====================
+    // 2. SPLIT PDF
     let splitState = null;
-
     bindDropzone('splitDropzone', 'splitInput', async (files) => {
       const file = files[0];
-      if (!file || (!file.type.includes('pdf') && !file.name.toLowerCase().endsWith('.pdf'))) {
-        return showToast('Harap pilih 1 file PDF.', 'error');
-      }
-
+      if (!file || (!file.type.includes('pdf') && !file.name.toLowerCase().endsWith('.pdf'))) return showToast('Harap pilih 1 file PDF.', 'error');
       showLoading('Membaca & merender pratinjau...', file.name, 20);
       try {
         const bytes = await file.arrayBuffer();
         const pdfJsDoc = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
         splitState = { file, bytes, pageCount: pdfJsDoc.numPages };
-
         document.getElementById('splitDropzone').classList.add('hidden');
         document.getElementById('splitWorkspace').classList.remove('hidden');
         document.getElementById('splitFileName').textContent = file.name;
         document.getElementById('splitFileMeta').textContent = `${pdfJsDoc.numPages} halaman • ${formatBytes(file.size)}`;
         document.getElementById('splitRangeInput').value = `1-${Math.min(3, pdfJsDoc.numPages)}`;
-
-        const grid = document.getElementById('splitPreviewGrid');
-        grid.innerHTML = '';
+        const grid = document.getElementById('splitPreviewGrid'); grid.innerHTML = '';
         const previewLimit = Math.min(pdfJsDoc.numPages, 24);
         for (let p = 1; p <= previewLimit; p++) {
           const page = await pdfJsDoc.getPage(p);
           const viewport = page.getViewport({ scale: 0.45 });
-          const canvas = document.createElement('canvas');
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
+          const canvas = document.createElement('canvas'); canvas.width = viewport.width; canvas.height = viewport.height;
           await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-
-          const card = document.createElement('div');
-          card.className = 'p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center';
-          canvas.className = 'w-full h-auto rounded-lg shadow-sm bg-white';
-          card.appendChild(canvas);
-          const label = document.createElement('div');
-          label.className = 'text-[11px] font-semibold mt-1.5 text-slate-600 dark:text-slate-300';
-          label.textContent = `Hal. ${p}`;
-          card.appendChild(label);
-          grid.appendChild(card);
-
+          const card = document.createElement('div'); card.className = 'p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center';
+          canvas.className = 'w-full h-auto rounded-lg shadow-sm bg-white'; card.appendChild(canvas);
+          const label = document.createElement('div'); label.className = 'text-[11px] font-semibold mt-1.5 text-slate-600 dark:text-slate-300'; label.textContent = `Hal. ${p}`;
+          card.appendChild(label); grid.appendChild(card);
           updateLoading(20 + Math.round((p / previewLimit) * 75), `Merender halaman ${p}/${previewLimit}`);
         }
         if (pdfJsDoc.numPages > previewLimit) {
-          const note = document.createElement('div');
-          note.className = 'col-span-full text-center text-xs text-slate-500 py-2';
-          note.textContent = `+ ${pdfJsDoc.numPages - previewLimit} halaman lainnya siap diproses.`;
-          grid.appendChild(note);
+          const note = document.createElement('div'); note.className = 'col-span-full text-center text-xs text-slate-500 py-2';
+          note.textContent = `+ ${pdfJsDoc.numPages - previewLimit} halaman lainnya siap diproses.`; grid.appendChild(note);
         }
         showToast('PDF berhasil dimuat!');
-      } catch (err) {
-        console.error(err);
-        showToast('Gagal memuat file PDF.', 'error');
-      } finally {
-        hideLoading();
-      }
+      } catch (err) { showToast('Gagal memuat file PDF.', 'error'); } finally { hideLoading(); }
     });
 
     function toggleSplitMode() {
       const mode = document.querySelector('input[name="splitMode"]:checked').value;
       document.getElementById('splitRangeBox').classList.toggle('hidden', mode !== 'range');
     }
-
     function resetSplit() {
-      splitState = null;
-      document.getElementById('splitWorkspace').classList.add('hidden');
-      document.getElementById('splitDropzone').classList.remove('hidden');
-      document.getElementById('splitPreviewGrid').innerHTML = '';
+      splitState = null; document.getElementById('splitWorkspace').classList.add('hidden');
+      document.getElementById('splitDropzone').classList.remove('hidden'); document.getElementById('splitPreviewGrid').innerHTML = '';
     }
-
     function parsePageRange(input, maxPage) {
       const pages = new Set();
-      const parts = input.split(',');
-      for (const part of parts) {
-        const trimmed = part.trim();
-        if (!trimmed) continue;
+      input.split(',').forEach(part => {
+        const trimmed = part.trim(); if (!trimmed) return;
         if (trimmed.includes('-')) {
-          const [startStr, endStr] = trimmed.split('-');
-          const start = parseInt(startStr, 10);
-          const end = parseInt(endStr, 10);
-          if (!isNaN(start) && !isNaN(end)) {
-            for (let i = Math.max(1, start); i <= Math.min(maxPage, end); i++) {
-              pages.add(i - 1);
-            }
-          }
+          const [s, e] = trimmed.split('-').map(n => parseInt(n, 10));
+          if (!isNaN(s) && !isNaN(e)) for (let i = Math.max(1, s); i <= Math.min(maxPage, e); i++) pages.add(i - 1);
         } else {
-          const num = parseInt(trimmed, 10);
-          if (!isNaN(num) && num >= 1 && num <= maxPage) pages.add(num - 1);
+          const num = parseInt(trimmed, 10); if (!isNaN(num) && num >= 1 && num <= maxPage) pages.add(num - 1);
         }
-      }
+      });
       return Array.from(pages).sort((a, b) => a - b);
     }
 
@@ -861,71 +679,40 @@
       try {
         const srcDoc = await PDFLib.PDFDocument.load(splitState.bytes, { ignoreEncryption: true });
         if (mode === 'range') {
-          const rangeText = document.getElementById('splitRangeInput').value;
-          const indices = parsePageRange(rangeText, splitState.pageCount);
-          if (!indices.length) {
-            hideLoading();
-            return showToast('Format rentang halaman tidak valid.', 'error');
-          }
+          const indices = parsePageRange(document.getElementById('splitRangeInput').value, splitState.pageCount);
+          if (!indices.length) { hideLoading(); return showToast('Format rentang halaman tidak valid.', 'error'); }
           const outDoc = await PDFLib.PDFDocument.create();
-          const copied = await outDoc.copyPages(srcDoc, indices);
-          copied.forEach(p => outDoc.addPage(p));
-          const pdfBytes = await outDoc.save();
-          downloadBlob(new Blob([pdfBytes], { type: 'application/pdf' }), `Djangkos-Split-${splitState.file.name}`);
+          (await outDoc.copyPages(srcDoc, indices)).forEach(p => outDoc.addPage(p));
+          downloadBlob(new Blob([await outDoc.save()], { type: 'application/pdf' }), `Djangkos-Split-${splitState.file.name}`);
           showToast(`Berhasil mengekstrak ${indices.length} halaman!`);
         } else {
           const zip = new JSZip();
           for (let i = 0; i < splitState.pageCount; i++) {
             const singleDoc = await PDFLib.PDFDocument.create();
-            const [page] = await singleDoc.copyPages(srcDoc, [i]);
-            singleDoc.addPage(page);
-            const singleBytes = await singleDoc.save();
-            zip.file(`halaman-${String(i + 1).padStart(3, '0')}.pdf`, singleBytes);
+            const [page] = await singleDoc.copyPages(srcDoc, [i]); singleDoc.addPage(page);
+            zip.file(`halaman-${String(i + 1).padStart(3, '0')}.pdf`, await singleDoc.save());
             updateLoading(15 + Math.round(((i + 1) / splitState.pageCount) * 75), `Memecah halaman ${i + 1}/${splitState.pageCount}`);
           }
-          const zipBlob = await zip.generateAsync({ type: 'blob' });
-          downloadBlob(zipBlob, `Djangkos-Split-All.zip`);
+          downloadBlob(await zip.generateAsync({ type: 'blob' }), `Djangkos-Split-All.zip`);
           showToast('Berhasil! Semua halaman telah diunduh sebagai ZIP.');
         }
-      } catch (err) {
-        console.error(err);
-        showToast('Gagal memisahkan PDF.', 'error');
-      } finally {
-        hideLoading();
-      }
+      } catch (err) { showToast('Gagal memisahkan PDF.', 'error'); } finally { hideLoading(); }
     }
 
-    // ==================== 3. IMAGE TO PDF ====================
-    let imgItems = [];
-    let imgSortable = null;
-
+    // 3. IMAGE TO PDF
+    let imgItems = [], imgSortable = null;
     bindDropzone('imgDropzone', 'imgInput', async (files) => {
       const valid = files.filter(f => f.type.startsWith('image/'));
       if (!valid.length) return showToast('Harap pilih file gambar (JPG/PNG/WebP).', 'error');
-
-      for (const file of valid) {
-        const url = URL.createObjectURL(file);
-        imgItems.push({ id: crypto.randomUUID(), file, name: file.name, url });
-      }
-      renderImgGrid();
-      showToast(`${valid.length} gambar berhasil ditambahkan!`);
+      for (const file of valid) imgItems.push({ id: crypto.randomUUID(), file, name: file.name, url: URL.createObjectURL(file) });
+      renderImgGrid(); showToast(`${valid.length} gambar berhasil ditambahkan!`);
     });
 
     function renderImgGrid() {
-      const ws = document.getElementById('imgWorkspace');
-      const grid = document.getElementById('imgGrid');
-      const clearBtn = document.getElementById('imgClearBtn');
-
-      if (!imgItems.length) {
-        ws.classList.add('hidden');
-        clearBtn.classList.add('hidden');
-        return;
-      }
-
-      ws.classList.remove('hidden');
-      clearBtn.classList.remove('hidden');
+      const ws = document.getElementById('imgWorkspace'), grid = document.getElementById('imgGrid'), clearBtn = document.getElementById('imgClearBtn');
+      if (!imgItems.length) { ws.classList.add('hidden'); clearBtn.classList.add('hidden'); return; }
+      ws.classList.remove('hidden'); clearBtn.classList.remove('hidden');
       document.getElementById('imgCountLabel').textContent = `${imgItems.length} gambar dipilih`;
-
       grid.innerHTML = imgItems.map((item, idx) => `
         <div data-id="${item.id}" class="relative group rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 shadow-sm cursor-grab active:cursor-grabbing">
           <div class="aspect-[3/4] rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800">
@@ -938,172 +725,77 @@
           <button onclick="removeImgItem('${item.id}')" class="absolute top-3 right-3 p-1.5 rounded-lg bg-slate-900/70 text-white hover:bg-rose-600 transition opacity-0 group-hover:opacity-100">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
           </button>
-        </div>
-      `).join('');
-
+        </div>`).join('');
       lucide.createIcons();
-
       if (imgSortable) imgSortable.destroy();
-      imgSortable = Sortable.create(grid, {
-        animation: 150,
-        ghostClass: 'sortable-ghost',
-        onEnd: () => {
-          const order = Array.from(grid.children).map(el => el.dataset.id);
-          imgItems = order.map(id => imgItems.find(i => i.id === id));
-          renderImgGrid();
-        }
-      });
+      imgSortable = Sortable.create(grid, { animation: 150, ghostClass: 'sortable-ghost', onEnd: () => { imgItems = Array.from(grid.children).map(el => imgItems.find(i => i.id === el.dataset.id)); renderImgGrid(); } });
     }
-
-    function removeImgItem(id) {
-      const target = imgItems.find(i => i.id === id);
-      if (target) URL.revokeObjectURL(target.url);
-      imgItems = imgItems.filter(i => i.id !== id);
-      renderImgGrid();
-    }
-
-    function clearImgList() {
-      imgItems.forEach(i => URL.revokeObjectURL(i.url));
-      imgItems = [];
-      renderImgGrid();
-    }
+    function removeImgItem(id) { const t = imgItems.find(i => i.id === id); if (t) URL.revokeObjectURL(t.url); imgItems = imgItems.filter(i => i.id !== id); renderImgGrid(); }
+    function clearImgList() { imgItems.forEach(i => URL.revokeObjectURL(i.url)); imgItems = []; renderImgGrid(); }
 
     async function convertToPngBytes(file) {
       return new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = img.naturalWidth;
-          canvas.height = img.naturalHeight;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0);
-          canvas.toBlob(async blob => {
-            if (!blob) return reject(new Error('Blob failed'));
-            resolve(await blob.arrayBuffer());
-          }, 'image/png');
+          const canvas = document.createElement('canvas'); canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+          canvas.getContext('2d').drawImage(img, 0, 0);
+          canvas.toBlob(async blob => blob ? resolve(await blob.arrayBuffer()) : reject(new Error('Blob failed')), 'image/png');
         };
-        img.onerror = reject;
-        img.src = URL.createObjectURL(file);
+        img.onerror = reject; img.src = URL.createObjectURL(file);
       });
     }
 
     async function executeImgToPdf() {
       if (!imgItems.length) return showToast('Tambahkan minimal 1 gambar.', 'info');
-
-      const sizeMode = document.getElementById('imgPageSize').value;
-      const orientation = document.getElementById('imgOrientation').value;
-      const margin = parseInt(document.getElementById('imgMargin').value, 10) || 0;
-
+      const sizeMode = document.getElementById('imgPageSize').value, orientation = document.getElementById('imgOrientation').value, margin = parseInt(document.getElementById('imgMargin').value, 10) || 0;
       showLoading('Mengonversi gambar ke PDF...', 'Menyiapkan halaman...', 15);
       try {
         const pdfDoc = await PDFLib.PDFDocument.create();
-
         for (let i = 0; i < imgItems.length; i++) {
-          const item = imgItems[i];
-          let embedded;
-          const rawBytes = await item.file.arrayBuffer();
-          if (item.file.type === 'image/jpeg') {
-            embedded = await pdfDoc.embedJpg(rawBytes);
-          } else if (item.file.type === 'image/png') {
-            embedded = await pdfDoc.embedPng(rawBytes);
-          } else {
-            const pngBytes = await convertToPngBytes(item.file);
-            embedded = await pdfDoc.embedPng(pngBytes);
-          }
-
+          const item = imgItems[i], rawBytes = await item.file.arrayBuffer();
+          const embedded = item.file.type === 'image/jpeg' ? await pdfDoc.embedJpg(rawBytes) : item.file.type === 'image/png' ? await pdfDoc.embedPng(rawBytes) : await pdfDoc.embedPng(await convertToPngBytes(item.file));
           let pageW, pageH;
-          if (sizeMode === 'fit') {
-            pageW = embedded.width + margin * 2;
-            pageH = embedded.height + margin * 2;
-          } else {
-            // 1 pt = 1/72 in
-            const sizes = {
-              a4: [595.28, 841.89],
-              f4: [609.45, 935.43]
-            };
-            [pageW, pageH] = orientation === 'portrait' ? sizes[sizeMode] : [sizes[sizeMode][1], sizes[sizeMode][0]];
-          }
-
-          const page = pdfDoc.addPage([pageW, pageH]);
-          const availW = pageW - margin * 2;
-          const availH = pageH - margin * 2;
-          const scale = Math.min(availW / embedded.width, availH / embedded.height);
-          const drawW = embedded.width * scale;
-          const drawH = embedded.height * scale;
-
-          page.drawImage(embedded, {
-            x: (pageW - drawW) / 2,
-            y: (pageH - drawH) / 2,
-            width: drawW,
-            height: drawH
-          });
-
+          if (sizeMode === 'fit') { pageW = embedded.width + margin * 2; pageH = embedded.height + margin * 2; }
+          else { const sizes = { a4: [595.28, 841.89], f4: [609.45, 935.43] }; [pageW, pageH] = orientation === 'portrait' ? sizes[sizeMode] : [sizes[sizeMode][1], sizes[sizeMode][0]]; }
+          const page = pdfDoc.addPage([pageW, pageH]), scale = Math.min((pageW - margin * 2) / embedded.width, (pageH - margin * 2) / embedded.height);
+          const drawW = embedded.width * scale, drawH = embedded.height * scale;
+          page.drawImage(embedded, { x: (pageW - drawW) / 2, y: (pageH - drawH) / 2, width: drawW, height: drawH });
           updateLoading(15 + Math.round(((i + 1) / imgItems.length) * 80), `Memproses gambar ${i + 1}/${imgItems.length}`);
         }
-
-        const pdfBytes = await pdfDoc.save();
         let name = (document.getElementById('imgOutputName').value || 'Djangkos-Gambar.pdf').trim();
         if (!name.toLowerCase().endsWith('.pdf')) name += '.pdf';
-        downloadBlob(new Blob([pdfBytes], { type: 'application/pdf' }), name);
+        downloadBlob(new Blob([await pdfDoc.save()], { type: 'application/pdf' }), name);
         showToast('Berhasil! PDF dari gambar telah diunduh.');
-      } catch (err) {
-        console.error(err);
-        showToast('Gagal mengonversi gambar ke PDF.', 'error');
-      } finally {
-        hideLoading();
-      }
+      } catch (err) { showToast('Gagal mengonversi gambar ke PDF.', 'error'); } finally { hideLoading(); }
     }
 
-    // ==================== 4. ORGANIZE & ROTATE PDF ====================
-    let orgBytes = null;
-    let orgPages = [];
-    let orgSortable = null;
-
+    // 4. ORGANIZE & ROTATE PDF
+    let orgBytes = null, orgPages = [], orgSortable = null;
     bindDropzone('orgDropzone', 'orgInput', async (files) => {
       const file = files[0];
-      if (!file || (!file.type.includes('pdf') && !file.name.toLowerCase().endsWith('.pdf'))) {
-        return showToast('Harap pilih 1 file PDF.', 'error');
-      }
-
+      if (!file || (!file.type.includes('pdf') && !file.name.toLowerCase().endsWith('.pdf'))) return showToast('Harap pilih 1 file PDF.', 'error');
       showLoading('Merender halaman PDF...', file.name, 15);
       try {
         orgBytes = await file.arrayBuffer();
         const pdfJsDoc = await pdfjsLib.getDocument({ data: orgBytes.slice(0) }).promise;
         orgPages = [];
-
         for (let p = 1; p <= pdfJsDoc.numPages; p++) {
-          const page = await pdfJsDoc.getPage(p);
-          const viewport = page.getViewport({ scale: 0.45 });
-          const canvas = document.createElement('canvas');
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
+          const page = await pdfJsDoc.getPage(p), viewport = page.getViewport({ scale: 0.45 });
+          const canvas = document.createElement('canvas'); canvas.width = viewport.width; canvas.height = viewport.height;
           await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-          orgPages.push({
-            id: crypto.randomUUID(),
-            originalIndex: p - 1,
-            rotation: 0,
-            thumb: canvas.toDataURL('image/jpeg', 0.8)
-          });
+          orgPages.push({ id: crypto.randomUUID(), originalIndex: p - 1, rotation: 0, thumb: canvas.toDataURL('image/jpeg', 0.8) });
           updateLoading(15 + Math.round((p / pdfJsDoc.numPages) * 80), `Merender halaman ${p}/${pdfJsDoc.numPages}`);
         }
-
         document.getElementById('orgDropzone').classList.add('hidden');
         document.getElementById('orgWorkspace').classList.remove('hidden');
         document.getElementById('orgTopActions').classList.remove('hidden');
-        renderOrgGrid();
-        showToast(`${orgPages.length} halaman siap diatur!`);
-      } catch (err) {
-        console.error(err);
-        showToast('Gagal memuat file PDF.', 'error');
-      } finally {
-        hideLoading();
-      }
+        renderOrgGrid(); showToast(`${orgPages.length} halaman siap diatur!`);
+      } catch (err) { showToast('Gagal memuat file PDF.', 'error'); } finally { hideLoading(); }
     });
 
     function renderOrgGrid() {
       const grid = document.getElementById('orgGrid');
       document.getElementById('orgStats').textContent = `${orgPages.length} halaman tersisa`;
-
       grid.innerHTML = orgPages.map((p, idx) => `
         <div data-id="${p.id}" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 shadow-sm flex flex-col gap-2 cursor-grab active:cursor-grabbing hover:border-cyan-400 transition">
           <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center p-1">
@@ -1112,59 +804,20 @@
           <div class="flex items-center justify-between px-1">
             <span class="text-xs font-bold text-cyan-600 dark:text-cyan-400">Hal. ${idx + 1}</span>
             <div class="flex items-center gap-1">
-              <button onclick="rotateOrgPage('${p.id}', -90)" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" title="Putar Kiri 90°">
-                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-              </button>
-              <button onclick="rotateOrgPage('${p.id}', 90)" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" title="Putar Kanan 90°">
-                <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i>
-              </button>
-              <button onclick="deleteOrgPage('${p.id}')" class="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/15 text-rose-500" title="Hapus Halaman">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              </button>
+              <button onclick="rotateOrgPage('${p.id}', -90)" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" title="Putar Kiri 90°"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>
+              <button onclick="rotateOrgPage('${p.id}', 90)" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" title="Putar Kanan 90°"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i></button>
+              <button onclick="deleteOrgPage('${p.id}')" class="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/15 text-rose-500" title="Hapus Halaman"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
             </div>
           </div>
-        </div>
-      `).join('');
-
+        </div>`).join('');
       lucide.createIcons();
-
       if (orgSortable) orgSortable.destroy();
-      orgSortable = Sortable.create(grid, {
-        animation: 150,
-        ghostClass: 'sortable-ghost',
-        onEnd: () => {
-          const order = Array.from(grid.children).map(el => el.dataset.id);
-          orgPages = order.map(id => orgPages.find(p => p.id === id));
-          renderOrgGrid();
-        }
-      });
+      orgSortable = Sortable.create(grid, { animation: 150, ghostClass: 'sortable-ghost', onEnd: () => { orgPages = Array.from(grid.children).map(el => orgPages.find(p => p.id === el.dataset.id)); renderOrgGrid(); } });
     }
-
-    function rotateOrgPage(id, deg) {
-      const page = orgPages.find(p => p.id === id);
-      if (!page) return;
-      page.rotation = (page.rotation + deg + 360) % 360;
-      renderOrgGrid();
-    }
-
-    function rotateAllOrg(deg) {
-      orgPages.forEach(p => { p.rotation = (p.rotation + deg + 360) % 360; });
-      renderOrgGrid();
-    }
-
-    function deleteOrgPage(id) {
-      if (orgPages.length <= 1) return showToast('Minimal harus tersisa 1 halaman.', 'info');
-      orgPages = orgPages.filter(p => p.id !== id);
-      renderOrgGrid();
-    }
-
-    function resetOrganize() {
-      orgBytes = null;
-      orgPages = [];
-      document.getElementById('orgWorkspace').classList.add('hidden');
-      document.getElementById('orgTopActions').classList.add('hidden');
-      document.getElementById('orgDropzone').classList.remove('hidden');
-    }
+    function rotateOrgPage(id, deg) { const p = orgPages.find(x => x.id === id); if (p) { p.rotation = (p.rotation + deg + 360) % 360; renderOrgGrid(); } }
+    function rotateAllOrg(deg) { orgPages.forEach(p => p.rotation = (p.rotation + deg + 360) % 360); renderOrgGrid(); }
+    function deleteOrgPage(id) { if (orgPages.length <= 1) return showToast('Minimal harus tersisa 1 halaman.', 'info'); orgPages = orgPages.filter(p => p.id !== id); renderOrgGrid(); }
+    function resetOrganize() { orgBytes = null; orgPages = []; document.getElementById('orgWorkspace').classList.add('hidden'); document.getElementById('orgTopActions').classList.add('hidden'); document.getElementById('orgDropzone').classList.remove('hidden'); }
 
     async function executeOrganize() {
       if (!orgBytes || !orgPages.length) return;
@@ -1172,32 +825,18 @@
       try {
         const srcDoc = await PDFLib.PDFDocument.load(orgBytes, { ignoreEncryption: true });
         const outDoc = await PDFLib.PDFDocument.create();
-
         for (let i = 0; i < orgPages.length; i++) {
-          const item = orgPages[i];
-          const [copied] = await outDoc.copyPages(srcDoc, [item.originalIndex]);
-          if (item.rotation !== 0) {
-            const existing = copied.getRotation().angle;
-            copied.setRotation(PDFLib.degrees((existing + item.rotation) % 360));
-          }
-          outDoc.addPage(copied);
-          updateLoading(30 + Math.round(((i + 1) / orgPages.length) * 65));
+          const item = orgPages[i], [copied] = await outDoc.copyPages(srcDoc, [item.originalIndex]);
+          if (item.rotation !== 0) copied.setRotation(PDFLib.degrees((copied.getRotation().angle + item.rotation) % 360));
+          outDoc.addPage(copied); updateLoading(30 + Math.round(((i + 1) / orgPages.length) * 65));
         }
-
-        const pdfBytes = await outDoc.save();
         let name = (document.getElementById('orgOutputName').value || 'Djangkos-Teratur.pdf').trim();
         if (!name.toLowerCase().endsWith('.pdf')) name += '.pdf';
-        downloadBlob(new Blob([pdfBytes], { type: 'application/pdf' }), name);
+        downloadBlob(new Blob([await outDoc.save()], { type: 'application/pdf' }), name);
         showToast('Berhasil! PDF baru telah disimpan & diunduh.');
-      } catch (err) {
-        console.error(err);
-        showToast('Gagal menyimpan PDF baru.', 'error');
-      } finally {
-        hideLoading();
-      }
+      } catch (err) { showToast('Gagal menyimpan PDF baru.', 'error'); } finally { hideLoading(); }
     }
 
-    // Boot
     initTheme();
   </script>
 </body>
