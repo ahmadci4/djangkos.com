@@ -19,15 +19,6 @@
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-            }
           }
         }
       }
@@ -37,11 +28,13 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- PDF Libraries (Client-Side) -->
+  <!-- PDF & Document Libraries (100% Client-Side) -->
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
   <style>
     body { font-family: 'Inter', system-ui, sans-serif; }
@@ -51,6 +44,13 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.3); border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(100, 116, 139, 0.5); }
+    /* Styling preview dokumen Word -> PDF */
+    #wordPreviewBox { font-family: 'Times New Roman', serif; line-height: 1.6; color: #111; }
+    #wordPreviewBox h1 { font-size: 1.5rem; font-weight: bold; margin-bottom: 0.5rem; }
+    #wordPreviewBox h2 { font-size: 1.25rem; font-weight: bold; margin-bottom: 0.4rem; }
+    #wordPreviewBox p { margin-bottom: 0.5rem; }
+    #wordPreviewBox table { border-collapse: collapse; width: 100%; margin: 0.75rem 0; }
+    #wordPreviewBox td, #wordPreviewBox th { border: 1px solid #888; padding: 6px; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200 selection:bg-indigo-500 selection:text-white">
@@ -67,368 +67,398 @@
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
           <i data-lucide="file-stack" class="w-5 h-5"></i>
         </div>
-        <div class="flex flex-col text-left leading-tight">
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">
-              Djangkos PDF
-            </span>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-500/30">
-              #ToolsPDFTerbaikDiDunia
-            </span>
-          </div>
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-violet-400 bg-clip-text text-transparent">
+            Djangkos PDF
+          </span>
         </div>
       </button>
 
-      <nav class="hidden md:flex items-center gap-1">
-        <button onclick="openTool('merge')" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="merge">Gabung</button>
-        <button onclick="openTool('split')" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="split">Pisah</button>
-        <button onclick="openTool('img2pdf')" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="img2pdf">Gambar ke PDF</button>
-        <button onclick="openTool('organize')" class="nav-btn px-3 py-1.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="organize">Atur Halaman</button>
+      <nav class="hidden lg:flex items-center gap-1">
+        <button onclick="openTool('merge')" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="merge">Gabung</button>
+        <button onclick="openTool('split')" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="split">Pisah</button>
+        <button onclick="openTool('compress')" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="compress">Kompres</button>
+        <button onclick="openTool('pdf2word')" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="pdf2word">PDF → Word</button>
+        <button onclick="openTool('word2pdf')" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="word2pdf">Word → PDF</button>
+        <button onclick="openTool('img2pdf')" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="img2pdf">Gambar → PDF</button>
+        <button onclick="openTool('organize')" class="nav-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition" data-nav="organize">Atur</button>
       </nav>
 
-      <div class="flex items-center gap-2">
-        <button onclick="toggleTheme()" id="themeToggleBtn" aria-label="Toggle Dark Mode"
-          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition shadow-sm">
-          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-        </button>
-      </div>
+      <button onclick="toggleTheme()" aria-label="Toggle Dark Mode"
+        class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition shadow-sm">
+        <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+      </button>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
 
     <!-- HOME VIEW -->
-    <section id="view-home" class="space-y-10">
-      <div class="text-center max-w-3xl mx-auto space-y-5 pt-2 sm:pt-6">
+    <section id="view-home" class="space-y-8">
+      <div class="text-center max-w-3xl mx-auto space-y-4">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-medium">
           <i data-lucide="shield-check" class="w-4 h-4"></i>
-          <span>Diproses 100% di Browser — File Besar Aman &amp; Tanpa Batas</span>
+          <span>100% Diproses di Browser — Tanpa Upload Server</span>
         </div>
-
         <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-          Kelola PDF Lebih Cepat dengan
+          Semua Alat Dokumen di
           <span class="bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 dark:from-indigo-400 dark:via-violet-400 dark:to-fuchsia-400 bg-clip-text text-transparent">
             Djangkos PDF
           </span>
         </h1>
-
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
-          Tools PDF terbaik di dunia — 100% gratis, cepat, dan aman langsung di browser Anda (tanpa upload ke server).
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+          Gabung, pisah, kompres PDF, konversi PDF ke Word, Word ke PDF, gambar ke PDF, dan atur halaman — gratis tanpa batas.
         </p>
-
-        <div class="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80">Tanpa Watermark</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80">Tanpa Kuota Harian</span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80">Privasi 100% Terjamin</span>
-          <span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-300">#ToolsPDFTerbaikDiDunia</span>
-        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pt-2">
-        <button onclick="openTool('merge')" class="group text-left p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-sm hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Gabung PDF -->
+        <button onclick="openTool('merge')" class="group text-left p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
           <div>
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 mb-5 group-hover:scale-110 transition-transform">
-              <i data-lucide="layers" class="w-6 h-6"></i>
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center mb-4">
+              <i data-lucide="layers" class="w-5 h-5"></i>
             </div>
-            <h2 class="text-lg font-bold mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">Gabung PDF</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Gabungkan banyak file PDF besar sekaligus. Atur urutan dengan drag &amp; drop, cek jumlah halaman, lalu unduh seketika.
-            </p>
+            <h2 class="text-base font-bold mb-1">Gabung PDF</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Gabungkan banyak file PDF jadi satu dokumen utuh.</p>
           </div>
-          <div class="mt-5 flex items-center text-xs font-semibold text-indigo-600 dark:text-indigo-400 gap-1">
-            <span>Buka Alat</span>
-            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
-          </div>
+          <div class="mt-4 flex items-center text-xs font-semibold text-indigo-600 dark:text-indigo-400 gap-1"><span>Buka Alat</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
         </button>
 
-        <button onclick="openTool('split')" class="group text-left p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-violet-400 dark:hover:border-violet-500 shadow-sm hover:shadow-xl hover:shadow-violet-500/10 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
+        <!-- Pisah PDF -->
+        <button onclick="openTool('split')" class="group text-left p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-violet-400 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
           <div>
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 text-white flex items-center justify-center shadow-lg shadow-violet-500/25 mb-5 group-hover:scale-110 transition-transform">
-              <i data-lucide="scissors" class="w-6 h-6"></i>
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-violet-500 to-purple-600 text-white flex items-center justify-center mb-4">
+              <i data-lucide="scissors" class="w-5 h-5"></i>
             </div>
-            <h2 class="text-lg font-bold mb-2 group-hover:text-violet-600 dark:group-hover:text-violet-400 transition-colors">Pisah PDF</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Ambil rentang halaman tertentu (misal: 1-3, 5) atau pecah seluruh halaman menjadi file PDF terpisah dalam satu ZIP.
-            </p>
+            <h2 class="text-base font-bold mb-1">Pisah PDF</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Ambil rentang halaman tertentu atau pecah jadi ZIP.</p>
           </div>
-          <div class="mt-5 flex items-center text-xs font-semibold text-violet-600 dark:text-violet-400 gap-1">
-            <span>Buka Alat</span>
-            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
-          </div>
+          <div class="mt-4 flex items-center text-xs font-semibold text-violet-600 dark:text-violet-400 gap-1"><span>Buka Alat</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
         </button>
 
-        <button onclick="openTool('img2pdf')" class="group text-left p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-fuchsia-400 dark:hover:border-fuchsia-500 shadow-sm hover:shadow-xl hover:shadow-fuchsia-500/10 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
+        <!-- Kompres PDF -->
+        <button onclick="openTool('compress')" class="group text-left p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
           <div>
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-fuchsia-500 to-pink-600 text-white flex items-center justify-center shadow-lg shadow-fuchsia-500/25 mb-5 group-hover:scale-110 transition-transform">
-              <i data-lucide="image-plus" class="w-6 h-6"></i>
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center mb-4">
+              <i data-lucide="minimize-2" class="w-5 h-5"></i>
             </div>
-            <h2 class="text-lg font-bold mb-2 group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400 transition-colors">Gambar ke PDF</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Ubah foto JPG/PNG menjadi PDF rapi. Atur ukuran kertas (A4, F4, Fit), orientasi, margin, dan urutan drag &amp; drop.
-            </p>
+            <h2 class="text-base font-bold mb-1">Kompres PDF</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Perkecil ukuran file PDF dengan pilihan kualitas Ringan, Sedang, atau Ekstrem.</p>
           </div>
-          <div class="mt-5 flex items-center text-xs font-semibold text-fuchsia-600 dark:text-fuchsia-400 gap-1">
-            <span>Buka Alat</span>
-            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
-          </div>
+          <div class="mt-4 flex items-center text-xs font-semibold text-emerald-600 dark:text-emerald-400 gap-1"><span>Buka Alat</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
         </button>
 
-        <button onclick="openTool('organize')" class="group text-left p-6 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-cyan-400 dark:hover:border-cyan-500 shadow-sm hover:shadow-xl hover:shadow-cyan-500/10 hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between">
+        <!-- PDF ke Word -->
+        <button onclick="openTool('pdf2word')" class="group text-left p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-blue-400 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
           <div>
-            <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-cyan-500/25 mb-5 group-hover:scale-110 transition-transform">
-              <i data-lucide="layout-grid" class="w-6 h-6"></i>
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-600 to-sky-500 text-white flex items-center justify-center mb-4">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
             </div>
-            <h2 class="text-lg font-bold mb-2 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">Atur &amp; Putar Halaman</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Lihat pratinjau tiap halaman, putar 90° kiri/kanan, hapus halaman kosong, dan susun ulang urutan sesuka hati.
-            </p>
+            <h2 class="text-base font-bold mb-1">PDF ke Word</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Ekstrak teks dari file PDF menjadi dokumen Word (.doc) yang bisa diedit.</p>
           </div>
-          <div class="mt-5 flex items-center text-xs font-semibold text-cyan-600 dark:text-cyan-400 gap-1">
-            <span>Buka Alat</span>
-            <i data-lucide="arrow-right" class="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"></i>
+          <div class="mt-4 flex items-center text-xs font-semibold text-blue-600 dark:text-blue-400 gap-1"><span>Buka Alat</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
+        </button>
+
+        <!-- Word ke PDF -->
+        <button onclick="openTool('word2pdf')" class="group text-left p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-rose-400 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500 to-orange-500 text-white flex items-center justify-center mb-4">
+              <i data-lucide="file-check-2" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-base font-bold mb-1">Word ke PDF</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Ubah dokumen Word (.docx) menjadi file PDF siap cetak.</p>
           </div>
+          <div class="mt-4 flex items-center text-xs font-semibold text-rose-600 dark:text-rose-400 gap-1"><span>Buka Alat</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
+        </button>
+
+        <!-- Gambar ke PDF -->
+        <button onclick="openTool('img2pdf')" class="group text-left p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-fuchsia-400 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-fuchsia-500 to-pink-600 text-white flex items-center justify-center mb-4">
+              <i data-lucide="image-plus" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-base font-bold mb-1">Gambar ke PDF</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Ubah foto JPG/PNG menjadi PDF rapi (A4, F4, Fit).</p>
+          </div>
+          <div class="mt-4 flex items-center text-xs font-semibold text-fuchsia-600 dark:text-fuchsia-400 gap-1"><span>Buka Alat</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
+        </button>
+
+        <!-- Atur & Putar Halaman -->
+        <button onclick="openTool('organize')" class="group text-left p-5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 hover:border-cyan-400 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col justify-between">
+          <div>
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white flex items-center justify-center mb-4">
+              <i data-lucide="layout-grid" class="w-5 h-5"></i>
+            </div>
+            <h2 class="text-base font-bold mb-1">Atur &amp; Putar Halaman</h2>
+            <p class="text-xs text-slate-600 dark:text-slate-400">Putar 90°, hapus halaman kosong, dan susun ulang urutan.</p>
+          </div>
+          <div class="mt-4 flex items-center text-xs font-semibold text-cyan-600 dark:text-cyan-400 gap-1"><span>Buka Alat</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
         </button>
       </div>
     </section>
 
-    <!-- MERGE PDF -->
+    <!-- 1. MERGE PDF -->
     <section id="view-merge" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <button onclick="openTool('home')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Kembali">
-            <i data-lucide="arrow-left" class="w-5 h-5"></i>
-          </button>
+          <button onclick="openTool('home')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
           <div>
             <h2 class="text-2xl font-bold tracking-tight">Gabung PDF</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Seret &amp; urutkan banyak file PDF untuk digabung menjadi satu dokumen.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Seret &amp; urutkan banyak file PDF untuk digabung menjadi satu.</p>
           </div>
         </div>
-        <button onclick="clearMergeList()" id="mergeClearBtn" class="hidden px-3.5 py-2 rounded-xl text-sm font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 transition flex items-center gap-1.5">
-          <i data-lucide="trash-2" class="w-4 h-4"></i> Hapus Semua
-        </button>
+        <button onclick="clearMergeList()" id="mergeClearBtn" class="hidden px-3.5 py-2 rounded-xl text-sm font-medium text-rose-600 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 transition flex items-center gap-1.5"><i data-lucide="trash-2" class="w-4 h-4"></i> Hapus Semua</button>
       </div>
-
-      <div id="mergeDropzone" onclick="document.getElementById('mergeInput').click()"
-        class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-500/5">
+      <div id="mergeDropzone" onclick="document.getElementById('mergeInput').click()" class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-indigo-500">
         <input type="file" id="mergeInput" accept=".pdf,application/pdf" multiple class="hidden" />
-        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-          <i data-lucide="upload-cloud" class="w-7 h-7"></i>
-        </div>
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 flex items-center justify-center"><i data-lucide="upload-cloud" class="w-7 h-7"></i></div>
         <p class="font-semibold text-base sm:text-lg">Klik atau seret file PDF ke sini</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Mendukung banyak file sekaligus &amp; kapasitas besar (tanpa batas upload).</p>
+        <p class="text-sm text-slate-500 mt-1">Mendukung banyak file sekaligus.</p>
       </div>
-
       <div id="mergeListContainer" class="hidden space-y-4">
-        <div class="flex items-center justify-between text-sm text-slate-500 dark:text-slate-400 px-1">
-          <span id="mergeStats">0 file • 0 halaman • 0 MB</span>
-          <span class="flex items-center gap-1 text-xs"><i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i> Geser untuk mengubah urutan</span>
-        </div>
+        <div class="flex items-center justify-between text-sm text-slate-500 px-1"><span id="mergeStats">0 file</span><span class="text-xs">Geser untuk mengurutkan</span></div>
         <ul id="mergeList" class="space-y-2.5"></ul>
-        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-          <div class="flex-1">
-            <label for="mergeOutputName" class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Nama File Hasil</label>
-            <input id="mergeOutputName" type="text" value="Djangkos-Gabungan.pdf"
-              class="w-full sm:max-w-xs px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <button onclick="executeMerge()" id="mergeExecBtn"
-            class="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-lg shadow-indigo-500/25 transition flex items-center justify-center gap-2">
-            <i data-lucide="merge" class="w-5 h-5"></i>
-            <span>Gabungkan PDF Sekarang</span>
-          </button>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <input id="mergeOutputName" type="text" value="Djangkos-Gabungan.pdf" class="w-full sm:max-w-xs px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+          <button onclick="executeMerge()" class="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 shadow-lg flex items-center justify-center gap-2"><i data-lucide="merge" class="w-5 h-5"></i><span>Gabungkan PDF Sekarang</span></button>
         </div>
       </div>
     </section>
 
-    <!-- SPLIT PDF -->
+    <!-- 2. SPLIT PDF -->
     <section id="view-split" class="hidden space-y-6">
       <div class="flex items-center gap-3">
-        <button onclick="openTool('home')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <i data-lucide="arrow-left" class="w-5 h-5"></i>
-        </button>
+        <button onclick="openTool('home')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 transition"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
         <div>
           <h2 class="text-2xl font-bold tracking-tight">Pisah PDF</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400">Ekstrak rentang halaman tertentu atau pecah semua halaman menjadi file ZIP.</p>
+          <p class="text-sm text-slate-500">Ekstrak rentang halaman tertentu atau pecah semua jadi ZIP.</p>
         </div>
       </div>
-
-      <div id="splitDropzone" onclick="document.getElementById('splitInput').click()"
-        class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-violet-500 hover:bg-violet-50/40 dark:hover:bg-violet-500/5">
+      <div id="splitDropzone" onclick="document.getElementById('splitInput').click()" class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-violet-500">
         <input type="file" id="splitInput" accept=".pdf,application/pdf" class="hidden" />
-        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-violet-100 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center">
-          <i data-lucide="file-up" class="w-7 h-7"></i>
-        </div>
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-violet-100 dark:bg-violet-500/20 text-violet-600 flex items-center justify-center"><i data-lucide="file-up" class="w-7 h-7"></i></div>
         <p class="font-semibold text-base sm:text-lg">Pilih atau seret 1 file PDF ke sini</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Halaman akan dibaca secara instan di perangkat Anda.</p>
       </div>
-
       <div id="splitWorkspace" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
-          <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
-            <div class="truncate">
-              <h3 id="splitFileName" class="font-bold truncate">document.pdf</h3>
-              <p id="splitFileMeta" class="text-xs text-slate-500 dark:text-slate-400">0 halaman • 0 MB</p>
-            </div>
-            <button onclick="resetSplit()" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline">Ganti File</button>
+        <div class="lg:col-span-2 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div class="truncate"><h3 id="splitFileName" class="font-bold truncate"></h3><p id="splitFileMeta" class="text-xs text-slate-500"></p></div>
+            <button onclick="resetSplit()" class="text-xs font-medium text-rose-600 hover:underline">Ganti File</button>
           </div>
-          <div id="splitPreviewGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-h-[460px] overflow-y-auto pr-1"></div>
+          <div id="splitPreviewGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-[420px] overflow-y-auto"></div>
         </div>
-
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5 h-fit">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 h-fit">
           <h3 class="font-bold text-base">Mode Pemisahan</h3>
-          <div class="space-y-2.5">
-            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-violet-400 transition">
-              <input type="radio" name="splitMode" value="range" checked class="mt-1 accent-violet-600" onchange="toggleSplitMode()" />
-              <div>
-                <div class="text-sm font-semibold">Ekstrak Rentang Halaman</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400">Gabungkan halaman pilihan menjadi 1 PDF baru.</div>
-              </div>
-            </label>
-            <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-violet-400 transition">
-              <input type="radio" name="splitMode" value="all" class="mt-1 accent-violet-600" onchange="toggleSplitMode()" />
-              <div>
-                <div class="text-sm font-semibold">Pecah Semua Halaman (ZIP)</div>
-                <div class="text-xs text-slate-500 dark:text-slate-400">Setiap halaman menjadi 1 file PDF terpisah.</div>
-              </div>
-            </label>
-          </div>
-          <div id="splitRangeBox" class="space-y-1.5">
-            <label for="splitRangeInput" class="block text-xs font-medium text-slate-500 dark:text-slate-400">Masukkan Halaman (contoh: 1-3, 5, 8-10)</label>
-            <input id="splitRangeInput" type="text" placeholder="Contoh: 1-3, 5"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
-          </div>
-          <button onclick="executeSplit()" id="splitExecBtn"
-            class="w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 shadow-lg shadow-violet-500/25 transition flex items-center justify-center gap-2">
-            <i data-lucide="scissors" class="w-4 h-4"></i>
-            <span>Proses &amp; Unduh</span>
-          </button>
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer"><input type="radio" name="splitMode" value="range" checked class="mt-1 accent-violet-600" onchange="toggleSplitMode()" /><div><div class="text-sm font-semibold">Ekstrak Rentang</div><div class="text-xs text-slate-500">Contoh: 1-3, 5</div></div></label>
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer"><input type="radio" name="splitMode" value="all" class="mt-1 accent-violet-600" onchange="toggleSplitMode()" /><div><div class="text-sm font-semibold">Pecah Semua (ZIP)</div><div class="text-xs text-slate-500">1 halaman = 1 PDF</div></div></label>
+          <div id="splitRangeBox"><input id="splitRangeInput" type="text" placeholder="Contoh: 1-3, 5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" /></div>
+          <button onclick="executeSplit()" class="w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-violet-600 to-purple-600 hover:opacity-95 shadow-lg">Proses &amp; Unduh</button>
         </div>
       </div>
     </section>
 
-    <!-- IMAGE TO PDF -->
+    <!-- 3. COMPRESS PDF -->
+    <section id="view-compress" class="hidden space-y-6">
+      <div class="flex items-center gap-3">
+        <button onclick="openTool('home')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 transition"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight">Kompres PDF</h2>
+          <p class="text-sm text-slate-500">Perkecil ukuran file PDF langsung di browser Anda.</p>
+        </div>
+      </div>
+
+      <div id="compDropzone" onclick="document.getElementById('compInput').click()" class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-emerald-500">
+        <input type="file" id="compInput" accept=".pdf,application/pdf" class="hidden" />
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 flex items-center justify-center"><i data-lucide="minimize-2" class="w-7 h-7"></i></div>
+        <p class="font-semibold text-base sm:text-lg">Pilih atau seret file PDF yang ingin dikompres</p>
+        <p class="text-sm text-slate-500 mt-1">Cocok untuk memperkecil scan berkas, proposal, dan dokumen besar.</p>
+      </div>
+
+      <div id="compWorkspace" class="hidden max-w-2xl mx-auto p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div class="truncate">
+            <h3 id="compFileName" class="font-bold truncate"></h3>
+            <p id="compFileMeta" class="text-xs text-slate-500"></p>
+          </div>
+          <button onclick="resetCompress()" class="text-xs font-medium text-rose-600 hover:underline">Ganti File</button>
+        </div>
+
+        <div class="space-y-2.5">
+          <label class="block text-sm font-semibold">Pilih Tingkat Kompresi:</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-emerald-500">
+              <input type="radio" name="compLevel" value="low" class="accent-emerald-600 mr-1" />
+              <span class="font-semibold text-sm">Ringan</span>
+              <p class="text-[11px] text-slate-500 mt-1">Kualitas tajam, ukuran turun sedikit.</p>
+            </label>
+            <label class="p-3 rounded-xl border border-emerald-500 bg-emerald-50/50 dark:bg-emerald-500/10 cursor-pointer">
+              <input type="radio" name="compLevel" value="medium" checked class="accent-emerald-600 mr-1" />
+              <span class="font-semibold text-sm">Sedang (Rekomendasi)</span>
+              <p class="text-[11px] text-slate-500 mt-1">Seimbang antara jernih &amp; hemat MB.</p>
+            </label>
+            <label class="p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:border-emerald-500">
+              <input type="radio" name="compLevel" value="high" class="accent-emerald-600 mr-1" />
+              <span class="font-semibold text-sm">Ekstrem</span>
+              <p class="text-[11px] text-slate-500 mt-1">Ukuran paling kecil untuk upload cepat.</p>
+            </label>
+          </div>
+        </div>
+
+        <button onclick="executeCompress()" class="w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-95 shadow-lg flex items-center justify-center gap-2">
+          <i data-lucide="minimize-2" class="w-5 h-5"></i>
+          <span>Kompres &amp; Unduh PDF</span>
+        </button>
+
+        <div id="compResult" class="hidden p-4 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-sm text-emerald-800 dark:text-emerald-200 text-center"></div>
+      </div>
+    </section>
+
+    <!-- 4. PDF TO WORD -->
+    <section id="view-pdf2word" class="hidden space-y-6">
+      <div class="flex items-center gap-3">
+        <button onclick="openTool('home')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 transition"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight">PDF ke Word (.doc)</h2>
+          <p class="text-sm text-slate-500">Ekstrak teks dari file PDF menjadi dokumen Microsoft Word yang siap diedit.</p>
+        </div>
+      </div>
+
+      <div id="p2wDropzone" onclick="document.getElementById('p2wInput').click()" class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-blue-500">
+        <input type="file" id="p2wInput" accept=".pdf,application/pdf" class="hidden" />
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-blue-100 dark:bg-blue-500/20 text-blue-600 flex items-center justify-center"><i data-lucide="file-text" class="w-7 h-7"></i></div>
+        <p class="font-semibold text-base sm:text-lg">Pilih atau seret file PDF untuk diubah ke Word</p>
+        <p class="text-sm text-slate-500 mt-1">Paling akurat untuk PDF berbasis teks (bukan hasil foto/scan gambar).</p>
+      </div>
+
+      <div id="p2wWorkspace" class="hidden max-w-3xl mx-auto p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+          <div class="truncate">
+            <h3 id="p2wFileName" class="font-bold truncate"></h3>
+            <p id="p2wMeta" class="text-xs text-slate-500"></p>
+          </div>
+          <button onclick="resetP2W()" class="text-xs font-medium text-rose-600 hover:underline">Ganti File</button>
+        </div>
+
+        <label class="block text-xs font-semibold text-slate-500">Pratinjau Teks yang Diekstrak:</label>
+        <textarea id="p2wPreview" rows="8" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm font-mono"></textarea>
+
+        <button onclick="downloadWordFromPdf()" class="w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-600 to-sky-600 hover:opacity-95 shadow-lg flex items-center justify-center gap-2">
+          <i data-lucide="download" class="w-5 h-5"></i>
+          <span>Unduh sebagai Dokumen Word (.doc)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. WORD TO PDF -->
+    <section id="view-word2pdf" class="hidden space-y-6">
+      <div class="flex items-center gap-3">
+        <button onclick="openTool('home')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 transition"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
+        <div>
+          <h2 class="text-2xl font-bold tracking-tight">Word ke PDF (.docx → .pdf)</h2>
+          <p class="text-sm text-slate-500">Konversi dokumen Microsoft Word (.docx) menjadi PDF siap cetak.</p>
+        </div>
+      </div>
+
+      <div id="w2pDropzone" onclick="document.getElementById('w2pInput').click()" class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-rose-500">
+        <input type="file" id="w2pInput" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden" />
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-rose-100 dark:bg-rose-500/20 text-rose-600 flex items-center justify-center"><i data-lucide="file-check-2" class="w-7 h-7"></i></div>
+        <p class="font-semibold text-base sm:text-lg">Pilih atau seret file Word (.docx) ke sini</p>
+        <p class="text-sm text-slate-500 mt-1">Teks, judul, dan tabel akan ditampilkan sebelum disimpan sebagai PDF.</p>
+      </div>
+
+      <div id="w2pWorkspace" class="hidden space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div>
+            <h3 id="w2pFileName" class="font-bold text-sm"></h3>
+            <p class="text-xs text-slate-500">Pratinjau siap dikonversi ke PDF (A4).</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="resetW2P()" class="px-4 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 dark:bg-rose-500/10">Ganti File</button>
+            <button onclick="executeWordToPdf()" class="px-5 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-rose-600 to-orange-500 hover:opacity-95 shadow-lg flex items-center gap-2">
+              <i data-lucide="file-down" class="w-4 h-4"></i>
+              <span>Simpan sebagai PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 max-w-4xl mx-auto overflow-x-auto">
+          <div id="wordPreviewBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. IMAGE TO PDF -->
     <section id="view-img2pdf" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <button onclick="openTool('home')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-            <i data-lucide="arrow-left" class="w-5 h-5"></i>
-          </button>
+          <button onclick="openTool('home')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 transition"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
           <div>
             <h2 class="text-2xl font-bold tracking-tight">Gambar ke PDF</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Konversi banyak gambar JPG/PNG menjadi dokumen PDF yang rapi.</p>
+            <p class="text-sm text-slate-500">Konversi banyak gambar JPG/PNG menjadi dokumen PDF.</p>
           </div>
         </div>
-        <button onclick="clearImgList()" id="imgClearBtn" class="hidden px-3.5 py-2 rounded-xl text-sm font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 transition flex items-center gap-1.5">
-          <i data-lucide="trash-2" class="w-4 h-4"></i> Hapus Semua
-        </button>
+        <button onclick="clearImgList()" id="imgClearBtn" class="hidden px-3.5 py-2 rounded-xl text-sm font-medium text-rose-600 bg-rose-50 dark:bg-rose-500/10 flex items-center gap-1.5"><i data-lucide="trash-2" class="w-4 h-4"></i> Hapus Semua</button>
       </div>
-
-      <div id="imgDropzone" onclick="document.getElementById('imgInput').click()"
-        class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-fuchsia-500 hover:bg-fuchsia-50/40 dark:hover:bg-fuchsia-500/5">
+      <div id="imgDropzone" onclick="document.getElementById('imgInput').click()" class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-fuchsia-500">
         <input type="file" id="imgInput" accept="image/jpeg,image/png,image/webp" multiple class="hidden" />
-        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-fuchsia-100 dark:bg-fuchsia-500/20 text-fuchsia-600 dark:text-fuchsia-400 flex items-center justify-center">
-          <i data-lucide="images" class="w-7 h-7"></i>
-        </div>
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-fuchsia-100 dark:bg-fuchsia-500/20 text-fuchsia-600 flex items-center justify-center"><i data-lucide="images" class="w-7 h-7"></i></div>
         <p class="font-semibold text-base sm:text-lg">Pilih atau seret gambar JPG / PNG ke sini</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Bisa upload banyak foto sekaligus dan urutkan dengan drag &amp; drop.</p>
       </div>
-
       <div id="imgWorkspace" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="lg:col-span-2 space-y-3">
-          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
-            <span id="imgCountLabel">0 gambar dipilih</span>
-            <span>Geser gambar untuk mengubah urutan</span>
-          </div>
+          <div class="flex justify-between text-xs text-slate-500 px-1"><span id="imgCountLabel">0 gambar</span><span>Geser untuk mengurutkan</span></div>
           <div id="imgGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
         </div>
-        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 h-fit">
-          <h3 class="font-bold text-base">Pengaturan Halaman</h3>
-          <div>
-            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Ukuran Kertas</label>
-            <select id="imgPageSize" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
-              <option value="a4">A4 (210 × 297 mm)</option>
-              <option value="f4">F4 / Folio (215 × 330 mm)</option>
-              <option value="fit">Sesuai Ukuran Gambar (Fit)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Orientasi</label>
-            <select id="imgOrientation" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
-              <option value="portrait">Portrait (Tegak)</option>
-              <option value="landscape">Landscape (Mendatar)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Margin</label>
-            <select id="imgMargin" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500">
-              <option value="0">Tanpa Margin (0 px)</option>
-              <option value="20" selected>Kecil (20 px)</option>
-              <option value="40">Besar (40 px)</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Nama File Hasil</label>
-            <input id="imgOutputName" type="text" value="Djangkos-Gambar.pdf"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-fuchsia-500" />
-          </div>
-          <button onclick="executeImgToPdf()"
-            class="w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:from-fuchsia-500 hover:to-pink-500 shadow-lg shadow-fuchsia-500/25 transition flex items-center justify-center gap-2">
-            <i data-lucide="file-down" class="w-4 h-4"></i>
-            <span>Buat &amp; Unduh PDF</span>
-          </button>
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 h-fit">
+          <h3 class="font-bold text-base">Pengaturan</h3>
+          <select id="imgPageSize" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+            <option value="a4">A4 (210 × 297 mm)</option>
+            <option value="f4">F4 / Folio (215 × 330 mm)</option>
+            <option value="fit">Sesuai Ukuran Gambar (Fit)</option>
+          </select>
+          <select id="imgOrientation" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+            <option value="portrait">Portrait (Tegak)</option>
+            <option value="landscape">Landscape (Mendatar)</option>
+          </select>
+          <select id="imgMargin" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+            <option value="0">Tanpa Margin</option>
+            <option value="20" selected>Margin Kecil (20 px)</option>
+            <option value="40">Margin Besar (40 px)</option>
+          </select>
+          <input id="imgOutputName" type="text" value="Djangkos-Gambar.pdf" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+          <button onclick="executeImgToPdf()" class="w-full py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-fuchsia-600 to-pink-600 hover:opacity-95 shadow-lg">Buat &amp; Unduh PDF</button>
         </div>
       </div>
     </section>
 
-    <!-- ORGANIZE & ROTATE PDF -->
+    <!-- 7. ORGANIZE & ROTATE PDF -->
     <section id="view-organize" class="hidden space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <button onclick="openTool('home')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-            <i data-lucide="arrow-left" class="w-5 h-5"></i>
-          </button>
+          <button onclick="openTool('home')" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 transition"><i data-lucide="arrow-left" class="w-5 h-5"></i></button>
           <div>
             <h2 class="text-2xl font-bold tracking-tight">Atur &amp; Putar Halaman</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Putar halaman 90°, hapus halaman yang tidak perlu, atau urutkan ulang.</p>
+            <p class="text-sm text-slate-500">Putar halaman 90°, hapus halaman, atau urutkan ulang.</p>
           </div>
         </div>
-        <div id="orgTopActions" class="hidden flex items-center gap-2">
-          <button onclick="rotateAllOrg(90)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition flex items-center gap-1.5">
-            <i data-lucide="rotate-cw" class="w-4 h-4"></i> Putar Semua
-          </button>
-          <button onclick="resetOrganize()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 transition">
-            Ganti File
-          </button>
+        <div id="orgTopActions" class="hidden flex gap-2">
+          <button onclick="rotateAllOrg(90)" class="px-3 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">Putar Semua</button>
+          <button onclick="resetOrganize()" class="px-3 py-2 rounded-xl text-xs font-medium text-rose-600 bg-rose-50 dark:bg-rose-500/10">Ganti File</button>
         </div>
       </div>
-
-      <div id="orgDropzone" onclick="document.getElementById('orgInput').click()"
-        class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-cyan-500 hover:bg-cyan-50/40 dark:hover:bg-cyan-500/5">
+      <div id="orgDropzone" onclick="document.getElementById('orgInput').click()" class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-white/70 dark:bg-slate-900/60 p-10 text-center transition-all hover:border-cyan-500">
         <input type="file" id="orgInput" accept=".pdf,application/pdf" class="hidden" />
-        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-cyan-100 dark:bg-cyan-500/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
-          <i data-lucide="layout-grid" class="w-7 h-7"></i>
-        </div>
+        <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-cyan-100 dark:bg-cyan-500/20 text-cyan-600 flex items-center justify-center"><i data-lucide="layout-grid" class="w-7 h-7"></i></div>
         <p class="font-semibold text-base sm:text-lg">Pilih atau seret 1 file PDF ke sini</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Setiap halaman akan dirender menjadi thumbnail yang mudah diatur.</p>
       </div>
-
       <div id="orgWorkspace" class="hidden space-y-5">
-        <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
-          <span id="orgStats">0 halaman tersisa</span>
-          <span class="flex items-center gap-1"><i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i> Seret kartu untuk mengurutkan</span>
-        </div>
+        <div class="flex justify-between text-xs text-slate-500 px-1"><span id="orgStats">0 halaman</span><span>Seret kartu untuk mengurutkan</span></div>
         <div id="orgGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4"></div>
-        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
-          <div class="flex-1">
-            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Nama File Hasil</label>
-            <input id="orgOutputName" type="text" value="Djangkos-Teratur.pdf"
-              class="w-full sm:max-w-xs px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500" />
-          </div>
-          <button onclick="executeOrganize()"
-            class="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 shadow-lg shadow-cyan-500/25 transition flex items-center justify-center gap-2">
-            <i data-lucide="save" class="w-5 h-5"></i>
-            <span>Simpan PDF Baru</span>
-          </button>
+        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <input id="orgOutputName" type="text" value="Djangkos-Teratur.pdf" class="w-full sm:max-w-xs px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm" />
+          <button onclick="executeOrganize()" class="px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-cyan-600 to-teal-600 hover:opacity-95 shadow-lg">Simpan PDF Baru</button>
         </div>
       </div>
     </section>
@@ -437,10 +467,10 @@
 
   <div id="loadingOverlay" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 max-w-sm w-full text-center shadow-2xl space-y-4">
-      <div class="w-12 h-12 mx-auto rounded-full border-4 border-indigo-200 dark:border-indigo-900 border-t-indigo-600 animate-spin"></div>
+      <div class="w-12 h-12 mx-auto rounded-full border-4 border-indigo-200 border-t-indigo-600 animate-spin"></div>
       <div>
-        <h3 id="loadingTitle" class="font-bold text-base">Memproses PDF...</h3>
-        <p id="loadingSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Mohon tunggu sebentar, semua diproses lokal di browser.</p>
+        <h3 id="loadingTitle" class="font-bold text-base">Memproses...</h3>
+        <p id="loadingSubtitle" class="text-xs text-slate-500 mt-1">Mohon tunggu sebentar.</p>
       </div>
       <div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 overflow-hidden">
         <div id="loadingBar" class="bg-gradient-to-r from-indigo-600 to-violet-600 h-2 rounded-full transition-all duration-200" style="width: 15%"></div>
@@ -450,13 +480,10 @@
 
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-6 mt-auto bg-white/50 dark:bg-slate-950/50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 py-5 mt-auto bg-white/50 dark:bg-slate-950/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
       <span>© 2026 Djangkos PDF — #ToolsPDFTerbaikDiDunia</span>
-      <span class="flex items-center gap-1.5">
-        <i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-500"></i>
-        100% Client-Side • File tidak pernah keluar dari perangkat Anda
-      </span>
+      <span class="flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-emerald-500"></i> 100% Client-Side • File aman di perangkat Anda</span>
     </div>
   </footer>
 
@@ -465,23 +492,16 @@
 
     function initTheme() {
       const saved = localStorage.getItem('djangkos-theme');
-      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
+      document.documentElement.classList.toggle('dark', saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches));
       lucide.createIcons();
     }
-
     function toggleTheme() {
       const isDark = document.documentElement.classList.toggle('dark');
       localStorage.setItem('djangkos-theme', isDark ? 'dark' : 'light');
       lucide.createIcons();
     }
-
     function openTool(tool) {
-      const views = ['home', 'merge', 'split', 'img2pdf', 'organize'];
-      views.forEach(v => {
+      ['home', 'merge', 'split', 'compress', 'pdf2word', 'word2pdf', 'img2pdf', 'organize'].forEach(v => {
         document.getElementById(`view-${v}`).classList.toggle('hidden', v !== tool);
       });
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -494,347 +514,370 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
       lucide.createIcons();
     }
-
     function formatBytes(bytes) {
       if (!bytes) return '0 B';
-      const k = 1024;
-      const sizes = ['B', 'KB', 'MB', 'GB'];
-      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      const k = 1024, sizes = ['B', 'KB', 'MB', 'GB'], i = Math.floor(Math.log(bytes) / Math.log(k));
       return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
     }
-
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const el = document.createElement('div');
+    function showToast(msg, type = 'success') {
+      const c = document.getElementById('toastContainer'), el = document.createElement('div');
       const colors = { success: 'bg-emerald-600 text-white', error: 'bg-rose-600 text-white', info: 'bg-indigo-600 text-white' };
-      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2 ${colors[type] || colors.info}`;
-      el.textContent = message;
-      container.appendChild(el);
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-xl text-sm font-medium transition-all opacity-0 translate-y-2 ${colors[type] || colors.info}`;
+      el.textContent = msg; c.appendChild(el);
       requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
       setTimeout(() => { el.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => el.remove(), 300); }, 3200);
     }
-
-    function showLoading(title, subtitle = 'Mohon tunggu sebentar...', percent = 20) {
+    function showLoading(title, subtitle = 'Mohon tunggu...', pct = 20) {
       document.getElementById('loadingTitle').textContent = title;
       document.getElementById('loadingSubtitle').textContent = subtitle;
-      document.getElementById('loadingBar').style.width = `${percent}%`;
+      document.getElementById('loadingBar').style.width = `${pct}%`;
       document.getElementById('loadingOverlay').classList.remove('hidden');
     }
-
-    function updateLoading(percent, subtitle) {
-      document.getElementById('loadingBar').style.width = `${percent}%`;
-      if (subtitle) document.getElementById('loadingSubtitle').textContent = subtitle;
+    function updateLoading(pct, sub) {
+      document.getElementById('loadingBar').style.width = `${pct}%`;
+      if (sub) document.getElementById('loadingSubtitle').textContent = sub;
     }
-
     function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
-
     function downloadBlob(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = filename;
-      document.body.appendChild(a); a.click(); a.remove();
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
-
     function bindDropzone(elId, inputId, onFiles) {
-      const zone = document.getElementById(elId);
-      const input = document.getElementById(inputId);
-      ['dragenter', 'dragover'].forEach(evt => {
-        zone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); zone.classList.add('dropzone-active'); });
-      });
-      ['dragleave', 'drop'].forEach(evt => {
-        zone.addEventListener(evt, e => { e.preventDefault(); e.stopPropagation(); zone.classList.remove('dropzone-active'); });
-      });
-      zone.addEventListener('drop', e => { if (e.dataTransfer.files && e.dataTransfer.files.length) onFiles(Array.from(e.dataTransfer.files)); });
-      input.addEventListener('change', e => { if (e.target.files && e.target.files.length) { onFiles(Array.from(e.target.files)); input.value = ''; } });
+      const zone = document.getElementById(elId), input = document.getElementById(inputId);
+      ['dragenter', 'dragover'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.add('dropzone-active'); }));
+      ['dragleave', 'drop'].forEach(e => zone.addEventListener(e, ev => { ev.preventDefault(); zone.classList.remove('dropzone-active'); }));
+      zone.addEventListener('drop', ev => { if (ev.dataTransfer.files?.length) onFiles(Array.from(ev.dataTransfer.files)); });
+      input.addEventListener('change', ev => { if (ev.target.files?.length) { onFiles(Array.from(ev.target.files)); input.value = ''; } });
     }
 
-    // 1. MERGE PDF
+    // 1. MERGE
     let mergeFiles = [], mergeSortable = null;
     bindDropzone('mergeDropzone', 'mergeInput', async (files) => {
       const pdfs = files.filter(f => f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf'));
-      if (!pdfs.length) return showToast('Harap pilih file PDF yang valid.', 'error');
-      showLoading('Membaca file PDF...', `Memuat ${pdfs.length} file`, 25);
-      for (let i = 0; i < pdfs.length; i++) {
-        const file = pdfs[i];
+      if (!pdfs.length) return showToast('Pilih file PDF yang valid.', 'error');
+      showLoading('Membaca PDF...', '', 25);
+      for (const file of pdfs) {
         try {
           const bytes = await file.arrayBuffer();
           const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
-          mergeFiles.push({ id: crypto.randomUUID(), file, name: file.name, size: file.size, pageCount: doc.getPageCount(), bytes });
-        } catch (err) { showToast(`Gagal membaca ${file.name}`, 'error'); }
-        updateLoading(25 + Math.round(((i + 1) / pdfs.length) * 70), `Membaca ${i + 1} dari ${pdfs.length} file`);
+          mergeFiles.push({ id: crypto.randomUUID(), name: file.name, size: file.size, pageCount: doc.getPageCount(), bytes });
+        } catch { showToast(`Gagal membaca ${file.name}`, 'error'); }
       }
-      hideLoading(); renderMergeList(); showToast(`${pdfs.length} file PDF berhasil ditambahkan!`);
+      hideLoading(); renderMergeList();
     });
-
     function renderMergeList() {
-      const container = document.getElementById('mergeListContainer'), list = document.getElementById('mergeList'), clearBtn = document.getElementById('mergeClearBtn');
-      if (!mergeFiles.length) { container.classList.add('hidden'); clearBtn.classList.add('hidden'); return; }
-      container.classList.remove('hidden'); clearBtn.classList.remove('hidden');
-      const totalPages = mergeFiles.reduce((s, f) => s + f.pageCount, 0), totalSize = mergeFiles.reduce((s, f) => s + f.size, 0);
-      document.getElementById('mergeStats').textContent = `${mergeFiles.length} file • ${totalPages} halaman • ${formatBytes(totalSize)}`;
-      list.innerHTML = mergeFiles.map((item, idx) => `
-        <li data-id="${item.id}" class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm cursor-grab active:cursor-grabbing hover:border-indigo-300 dark:hover:border-indigo-500/50 transition">
-          <div class="flex items-center gap-3 min-w-0">
-            <span class="text-slate-400 hover:text-indigo-500 shrink-0"><i data-lucide="grip-vertical" class="w-4 h-4"></i></span>
-            <div class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xs shrink-0">${idx + 1}</div>
-            <div class="min-w-0">
-              <p class="font-semibold text-sm truncate">${item.name}</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400">${item.pageCount} halaman • ${formatBytes(item.size)}</p>
-            </div>
-          </div>
-          <button onclick="removeMergeFile('${item.id}')" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-500/10 transition shrink-0" title="Hapus">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
-        </li>`).join('');
+      const c = document.getElementById('mergeListContainer'), l = document.getElementById('mergeList'), cb = document.getElementById('mergeClearBtn');
+      if (!mergeFiles.length) { c.classList.add('hidden'); cb.classList.add('hidden'); return; }
+      c.classList.remove('hidden'); cb.classList.remove('hidden');
+      document.getElementById('mergeStats').textContent = `${mergeFiles.length} file • ${mergeFiles.reduce((s,f)=>s+f.pageCount,0)} hal • ${formatBytes(mergeFiles.reduce((s,f)=>s+f.size,0))}`;
+      l.innerHTML = mergeFiles.map((f, i) => `<li data-id="${f.id}" class="flex items-center justify-between p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 cursor-grab"><div class="flex items-center gap-3 min-w-0"><span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-xs">${i+1}</span><div class="min-w-0"><p class="font-semibold text-sm truncate">${f.name}</p><p class="text-xs text-slate-500">${f.pageCount} hal • ${formatBytes(f.size)}</p></div></div><button onclick="mergeFiles=mergeFiles.filter(x=>x.id!=='${f.id}');renderMergeList()" class="text-slate-400 hover:text-rose-500 p-1"><i data-lucide="x" class="w-4 h-4"></i></button></li>`).join('');
       lucide.createIcons();
       if (mergeSortable) mergeSortable.destroy();
-      mergeSortable = Sortable.create(list, { animation: 150, ghostClass: 'sortable-ghost', onEnd: () => { mergeFiles = Array.from(list.children).map(el => mergeFiles.find(f => f.id === el.dataset.id)); renderMergeList(); } });
+      mergeSortable = Sortable.create(l, { animation: 150, onEnd: () => { mergeFiles = Array.from(l.children).map(el => mergeFiles.find(x => x.id === el.dataset.id)); renderMergeList(); } });
     }
-    function removeMergeFile(id) { mergeFiles = mergeFiles.filter(f => f.id !== id); renderMergeList(); }
     function clearMergeList() { mergeFiles = []; renderMergeList(); }
-
     async function executeMerge() {
-      if (mergeFiles.length < 2) return showToast('Tambahkan minimal 2 file PDF untuk digabungkan.', 'info');
-      showLoading('Menggabungkan PDF...', 'Menyusun dokumen baru...', 10);
+      if (mergeFiles.length < 2) return showToast('Tambahkan minimal 2 file PDF.', 'info');
+      showLoading('Menggabungkan PDF...', '', 20);
       try {
-        const mergedPdf = await PDFLib.PDFDocument.create();
-        for (let i = 0; i < mergeFiles.length; i++) {
-          const item = mergeFiles[i];
-          const srcDoc = await PDFLib.PDFDocument.load(item.bytes, { ignoreEncryption: true });
-          const copiedPages = await mergedPdf.copyPages(srcDoc, srcDoc.getPageIndices());
-          copiedPages.forEach(p => mergedPdf.addPage(p));
-          updateLoading(10 + Math.round(((i + 1) / mergeFiles.length) * 80), `Menggabungkan ${item.name}`);
+        const out = await PDFLib.PDFDocument.create();
+        for (const f of mergeFiles) {
+          const src = await PDFLib.PDFDocument.load(f.bytes, { ignoreEncryption: true });
+          (await out.copyPages(src, src.getPageIndices())).forEach(p => out.addPage(p));
         }
-        const pdfBytes = await mergedPdf.save();
-        let name = (document.getElementById('mergeOutputName').value || 'Djangkos-Gabungan.pdf').trim();
-        if (!name.toLowerCase().endsWith('.pdf')) name += '.pdf';
-        downloadBlob(new Blob([pdfBytes], { type: 'application/pdf' }), name);
-        showToast('Berhasil! File PDF gabungan telah diunduh.');
-      } catch (err) { showToast('Terjadi kesalahan saat menggabungkan PDF.', 'error'); } finally { hideLoading(); }
+        let n = (document.getElementById('mergeOutputName').value || 'Djangkos-Gabungan.pdf').trim();
+        if (!n.toLowerCase().endsWith('.pdf')) n += '.pdf';
+        downloadBlob(new Blob([await out.save()], { type: 'application/pdf' }), n);
+        showToast('PDF berhasil digabungkan!');
+      } catch { showToast('Gagal menggabungkan PDF.', 'error'); } finally { hideLoading(); }
     }
 
-    // 2. SPLIT PDF
+    // 2. SPLIT
     let splitState = null;
     bindDropzone('splitDropzone', 'splitInput', async (files) => {
       const file = files[0];
-      if (!file || (!file.type.includes('pdf') && !file.name.toLowerCase().endsWith('.pdf'))) return showToast('Harap pilih 1 file PDF.', 'error');
-      showLoading('Membaca & merender pratinjau...', file.name, 20);
+      if (!file) return;
+      showLoading('Membaca PDF...', file.name, 20);
       try {
         const bytes = await file.arrayBuffer();
-        const pdfJsDoc = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
-        splitState = { file, bytes, pageCount: pdfJsDoc.numPages };
+        const doc = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+        splitState = { file, bytes, pageCount: doc.numPages };
         document.getElementById('splitDropzone').classList.add('hidden');
         document.getElementById('splitWorkspace').classList.remove('hidden');
         document.getElementById('splitFileName').textContent = file.name;
-        document.getElementById('splitFileMeta').textContent = `${pdfJsDoc.numPages} halaman • ${formatBytes(file.size)}`;
-        document.getElementById('splitRangeInput').value = `1-${Math.min(3, pdfJsDoc.numPages)}`;
+        document.getElementById('splitFileMeta').textContent = `${doc.numPages} hal • ${formatBytes(file.size)}`;
+        document.getElementById('splitRangeInput').value = `1-${Math.min(3, doc.numPages)}`;
         const grid = document.getElementById('splitPreviewGrid'); grid.innerHTML = '';
-        const previewLimit = Math.min(pdfJsDoc.numPages, 24);
-        for (let p = 1; p <= previewLimit; p++) {
-          const page = await pdfJsDoc.getPage(p);
-          const viewport = page.getViewport({ scale: 0.45 });
-          const canvas = document.createElement('canvas'); canvas.width = viewport.width; canvas.height = viewport.height;
-          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-          const card = document.createElement('div'); card.className = 'p-2 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-center';
-          canvas.className = 'w-full h-auto rounded-lg shadow-sm bg-white'; card.appendChild(canvas);
-          const label = document.createElement('div'); label.className = 'text-[11px] font-semibold mt-1.5 text-slate-600 dark:text-slate-300'; label.textContent = `Hal. ${p}`;
-          card.appendChild(label); grid.appendChild(card);
-          updateLoading(20 + Math.round((p / previewLimit) * 75), `Merender halaman ${p}/${previewLimit}`);
+        for (let p = 1; p <= Math.min(doc.numPages, 16); p++) {
+          const page = await doc.getPage(p), vp = page.getViewport({ scale: 0.4 });
+          const cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+          await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+          cv.className = 'w-full h-auto rounded shadow bg-white';
+          const d = document.createElement('div'); d.className = 'p-2 rounded-xl bg-slate-50 dark:bg-slate-800 text-center text-xs';
+          d.appendChild(cv); d.innerHTML += `<div class="mt-1">Hal. ${p}</div>`; grid.appendChild(d);
         }
-        if (pdfJsDoc.numPages > previewLimit) {
-          const note = document.createElement('div'); note.className = 'col-span-full text-center text-xs text-slate-500 py-2';
-          note.textContent = `+ ${pdfJsDoc.numPages - previewLimit} halaman lainnya siap diproses.`; grid.appendChild(note);
-        }
-        showToast('PDF berhasil dimuat!');
-      } catch (err) { showToast('Gagal memuat file PDF.', 'error'); } finally { hideLoading(); }
+      } catch { showToast('Gagal memuat PDF.', 'error'); } finally { hideLoading(); }
     });
-
     function toggleSplitMode() {
-      const mode = document.querySelector('input[name="splitMode"]:checked').value;
-      document.getElementById('splitRangeBox').classList.toggle('hidden', mode !== 'range');
+      document.getElementById('splitRangeBox').classList.toggle('hidden', document.querySelector('input[name="splitMode"]:checked').value !== 'range');
     }
     function resetSplit() {
-      splitState = null; document.getElementById('splitWorkspace').classList.add('hidden');
-      document.getElementById('splitDropzone').classList.remove('hidden'); document.getElementById('splitPreviewGrid').innerHTML = '';
+      splitState = null; document.getElementById('splitWorkspace').classList.add('hidden'); document.getElementById('splitDropzone').classList.remove('hidden');
     }
     function parsePageRange(input, maxPage) {
-      const pages = new Set();
+      const s = new Set();
       input.split(',').forEach(part => {
-        const trimmed = part.trim(); if (!trimmed) return;
-        if (trimmed.includes('-')) {
-          const [s, e] = trimmed.split('-').map(n => parseInt(n, 10));
-          if (!isNaN(s) && !isNaN(e)) for (let i = Math.max(1, s); i <= Math.min(maxPage, e); i++) pages.add(i - 1);
-        } else {
-          const num = parseInt(trimmed, 10); if (!isNaN(num) && num >= 1 && num <= maxPage) pages.add(num - 1);
-        }
+        const t = part.trim(); if (!t) return;
+        if (t.includes('-')) { const [a, b] = t.split('-').map(Number); if (a && b) for (let i = Math.max(1, a); i <= Math.min(maxPage, b); i++) s.add(i - 1); }
+        else { const n = Number(t); if (n >= 1 && n <= maxPage) s.add(n - 1); }
       });
-      return Array.from(pages).sort((a, b) => a - b);
+      return Array.from(s).sort((a, b) => a - b);
     }
-
     async function executeSplit() {
       if (!splitState) return;
-      const mode = document.querySelector('input[name="splitMode"]:checked').value;
-      showLoading('Memproses pemisahan PDF...', 'Harap tunggu...', 15);
+      showLoading('Memisahkan PDF...', '', 20);
       try {
-        const srcDoc = await PDFLib.PDFDocument.load(splitState.bytes, { ignoreEncryption: true });
-        if (mode === 'range') {
-          const indices = parsePageRange(document.getElementById('splitRangeInput').value, splitState.pageCount);
-          if (!indices.length) { hideLoading(); return showToast('Format rentang halaman tidak valid.', 'error'); }
-          const outDoc = await PDFLib.PDFDocument.create();
-          (await outDoc.copyPages(srcDoc, indices)).forEach(p => outDoc.addPage(p));
-          downloadBlob(new Blob([await outDoc.save()], { type: 'application/pdf' }), `Djangkos-Split-${splitState.file.name}`);
-          showToast(`Berhasil mengekstrak ${indices.length} halaman!`);
+        const src = await PDFLib.PDFDocument.load(splitState.bytes, { ignoreEncryption: true });
+        if (document.querySelector('input[name="splitMode"]:checked').value === 'range') {
+          const idxs = parsePageRange(document.getElementById('splitRangeInput').value, splitState.pageCount);
+          if (!idxs.length) { hideLoading(); return showToast('Rentang halaman tidak valid.', 'error'); }
+          const out = await PDFLib.PDFDocument.create();
+          (await out.copyPages(src, idxs)).forEach(p => out.addPage(p));
+          downloadBlob(new Blob([await out.save()], { type: 'application/pdf' }), `Djangkos-Split-${splitState.file.name}`);
         } else {
           const zip = new JSZip();
           for (let i = 0; i < splitState.pageCount; i++) {
-            const singleDoc = await PDFLib.PDFDocument.create();
-            const [page] = await singleDoc.copyPages(srcDoc, [i]); singleDoc.addPage(page);
-            zip.file(`halaman-${String(i + 1).padStart(3, '0')}.pdf`, await singleDoc.save());
-            updateLoading(15 + Math.round(((i + 1) / splitState.pageCount) * 75), `Memecah halaman ${i + 1}/${splitState.pageCount}`);
+            const single = await PDFLib.PDFDocument.create();
+            const [p] = await single.copyPages(src, [i]); single.addPage(p);
+            zip.file(`halaman-${String(i+1).padStart(3,'0')}.pdf`, await single.save());
           }
-          downloadBlob(await zip.generateAsync({ type: 'blob' }), `Djangkos-Split-All.zip`);
-          showToast('Berhasil! Semua halaman telah diunduh sebagai ZIP.');
+          downloadBlob(await zip.generateAsync({ type: 'blob' }), 'Djangkos-Split-All.zip');
         }
-      } catch (err) { showToast('Gagal memisahkan PDF.', 'error'); } finally { hideLoading(); }
+        showToast('Berhasil dipisahkan!');
+      } catch { showToast('Gagal memisahkan PDF.', 'error'); } finally { hideLoading(); }
     }
 
-    // 3. IMAGE TO PDF
-    let imgItems = [], imgSortable = null;
-    bindDropzone('imgDropzone', 'imgInput', async (files) => {
-      const valid = files.filter(f => f.type.startsWith('image/'));
-      if (!valid.length) return showToast('Harap pilih file gambar (JPG/PNG/WebP).', 'error');
-      for (const file of valid) imgItems.push({ id: crypto.randomUUID(), file, name: file.name, url: URL.createObjectURL(file) });
-      renderImgGrid(); showToast(`${valid.length} gambar berhasil ditambahkan!`);
+    // 3. COMPRESS PDF
+    let compState = null;
+    bindDropzone('compDropzone', 'compInput', async (files) => {
+      const file = files[0];
+      if (!file || !file.name.toLowerCase().endsWith('.pdf')) return showToast('Harap pilih file PDF.', 'error');
+      const bytes = await file.arrayBuffer();
+      const doc = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
+      compState = { file, bytes, pageCount: doc.numPages };
+      document.getElementById('compDropzone').classList.add('hidden');
+      document.getElementById('compWorkspace').classList.remove('hidden');
+      document.getElementById('compFileName').textContent = file.name;
+      document.getElementById('compFileMeta').textContent = `${doc.numPages} halaman • Ukuran asli: ${formatBytes(file.size)}`;
+      document.getElementById('compResult').classList.add('hidden');
     });
+    function resetCompress() {
+      compState = null; document.getElementById('compWorkspace').classList.add('hidden'); document.getElementById('compDropzone').classList.remove('hidden');
+    }
+    async function executeCompress() {
+      if (!compState) return;
+      const lvl = document.querySelector('input[name="compLevel"]:checked').value;
+      const cfg = lvl === 'low' ? { scale: 1.5, q: 0.8 } : lvl === 'medium' ? { scale: 1.15, q: 0.6 } : { scale: 0.85, q: 0.4 };
+      showLoading('Mengompres PDF...', 'Mengoptimalkan halaman...', 10);
+      try {
+        const pdfJs = await pdfjsLib.getDocument({ data: compState.bytes.slice(0) }).promise;
+        const outPdf = await PDFLib.PDFDocument.create();
+        for (let i = 1; i <= pdfJs.numPages; i++) {
+          const page = await pdfJs.getPage(i);
+          const vpOrig = page.getViewport({ scale: 1 });
+          const vp = page.getViewport({ scale: cfg.scale });
+          const canvas = document.createElement('canvas'); canvas.width = vp.width; canvas.height = vp.height;
+          await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+          const imgBytes = await (await fetch(canvas.toDataURL('image/jpeg', cfg.q))).arrayBuffer();
+          const img = await outPdf.embedJpg(imgBytes);
+          const newPage = outPdf.addPage([vpOrig.width, vpOrig.height]);
+          newPage.drawImage(img, { x: 0, y: 0, width: vpOrig.width, height: vpOrig.height });
+          updateLoading(10 + Math.round((i / pdfJs.numPages) * 85), `Mengompres halaman ${i}/${pdfJs.numPages}`);
+        }
+        const outBytes = await outPdf.save();
+        const blob = new Blob([outBytes], { type: 'application/pdf' });
+        const saved = Math.max(0, Math.round((1 - blob.size / compState.file.size) * 100));
+        const res = document.getElementById('compResult');
+        res.classList.remove('hidden');
+        res.innerHTML = `Selesai! Ukuran baru: <b>${formatBytes(blob.size)}</b> (dari ${formatBytes(compState.file.size)}) — hemat sekitar <b>${saved}%</b>.`;
+        downloadBlob(blob, `Kompres-${compState.file.name}`);
+        showToast('PDF berhasil dikompres & diunduh!');
+      } catch (e) { showToast('Gagal mengompres PDF.', 'error'); } finally { hideLoading(); }
+    }
 
+    // 4. PDF TO WORD (.doc)
+    let p2wFilename = 'Djangkos-Word.doc';
+    let p2wExtractedHtml = '';
+    bindDropzone('p2wDropzone', 'p2wInput', async (files) => {
+      const file = files[0];
+      if (!file || !file.name.toLowerCase().endsWith('.pdf')) return showToast('Harap pilih file PDF.', 'error');
+      showLoading('Mengekstrak teks PDF...', file.name, 20);
+      try {
+        const bytes = await file.arrayBuffer();
+        const doc = await pdfjsLib.getDocument({ data: bytes }).promise;
+        let plainText = '';
+        let htmlParts = [];
+        for (let i = 1; i <= doc.numPages; i++) {
+          const page = await doc.getPage(i);
+          const tc = await page.getTextContent();
+          const lines = [];
+          let curLine = '', lastY = null;
+          tc.items.forEach(item => {
+            if (lastY !== null && Math.abs(item.transform[5] - lastY) > 5) {
+              lines.push(curLine.trim());
+              curLine = '';
+            }
+            curLine += item.str + ' ';
+            lastY = item.transform[5];
+          });
+          if (curLine.trim()) lines.push(curLine.trim());
+          plainText += `--- Halaman ${i} ---\n` + lines.join('\n') + '\n\n';
+          htmlParts.push(`<h3>Halaman ${i}</h3>` + lines.map(l => `<p>${l.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>`).join(''));
+          updateLoading(20 + Math.round((i / doc.numPages) * 75), `Membaca halaman ${i}/${doc.numPages}`);
+        }
+        p2wFilename = file.name.replace(/\.pdf$/i, '') + '.doc';
+        p2wExtractedHtml = htmlParts.join('<br style="page-break-before: always;" />');
+        document.getElementById('p2wDropzone').classList.add('hidden');
+        document.getElementById('p2wWorkspace').classList.remove('hidden');
+        document.getElementById('p2wFileName').textContent = file.name;
+        document.getElementById('p2wMeta').textContent = `${doc.numPages} halaman berhasil diekstrak.`;
+        document.getElementById('p2wPreview').value = plainText.trim();
+        showToast('Teks PDF siap diunduh ke Word!');
+      } catch (e) { showToast('Gagal mengekstrak teks PDF.', 'error'); } finally { hideLoading(); }
+    });
+    function resetP2W() {
+      document.getElementById('p2wWorkspace').classList.add('hidden');
+      document.getElementById('p2wDropzone').classList.remove('hidden');
+    }
+    function downloadWordFromPdf() {
+      const content = document.getElementById('p2wPreview').value;
+      const bodyHtml = p2wExtractedHtml || content.split('\n').map(l => `<p>${l.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</p>`).join('');
+      const docHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Djangkos PDF to Word</title><style>body{font-family:Calibri,Arial,sans-serif;font-size:11pt;line-height:1.5;}</style></head><body>${bodyHtml}</body></html>`;
+      downloadBlob(new Blob(['\ufeff', docHtml], { type: 'application/msword' }), p2wFilename);
+      showToast('Dokumen Word (.doc) berhasil diunduh!');
+    }
+
+    // 5. WORD TO PDF (.docx -> .pdf)
+    let w2pFilename = 'Djangkos-PDF.pdf';
+    bindDropzone('w2pDropzone', 'w2pInput', async (files) => {
+      const file = files[0];
+      if (!file || !file.name.toLowerCase().endsWith('.docx')) return showToast('Harap pilih file Word (.docx).', 'error');
+      showLoading('Membaca dokumen Word...', file.name, 30);
+      try {
+        const bytes = await file.arrayBuffer();
+        const result = await mammoth.convertToHtml({ arrayBuffer: bytes });
+        w2pFilename = file.name.replace(/\.docx$/i, '') + '.pdf';
+        document.getElementById('wordPreviewBox').innerHTML = result.value || '<p>(Dokumen kosong)</p>';
+        document.getElementById('w2pFileName').textContent = file.name;
+        document.getElementById('w2pDropzone').classList.add('hidden');
+        document.getElementById('w2pWorkspace').classList.remove('hidden');
+        showToast('Dokumen Word siap diubah ke PDF!');
+      } catch (e) { showToast('Gagal membaca file .docx.', 'error'); } finally { hideLoading(); }
+    });
+    function resetW2P() {
+      document.getElementById('w2pWorkspace').classList.add('hidden');
+      document.getElementById('w2pDropzone').classList.remove('hidden');
+    }
+    async function executeWordToPdf() {
+      showLoading('Mengonversi ke PDF...', 'Menyiapkan halaman A4...', 40);
+      try {
+        const el = document.getElementById('wordPreviewBox');
+        await html2pdf().set({
+          margin: 12,
+          filename: w2pFilename,
+          image: { type: 'jpeg', quality: 0.95 },
+          html2canvas: { scale: 2 },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(el).save();
+        showToast('File PDF berhasil diunduh!');
+      } catch (e) { showToast('Gagal mengonversi Word ke PDF.', 'error'); } finally { hideLoading(); }
+    }
+
+    // 6. IMAGE TO PDF
+    let imgItems = [], imgSortable = null;
+    bindDropzone('imgDropzone', 'imgInput', (files) => {
+      files.filter(f => f.type.startsWith('image/')).forEach(f => imgItems.push({ id: crypto.randomUUID(), file: f, name: f.name, url: URL.createObjectURL(f) }));
+      renderImgGrid();
+    });
     function renderImgGrid() {
-      const ws = document.getElementById('imgWorkspace'), grid = document.getElementById('imgGrid'), clearBtn = document.getElementById('imgClearBtn');
-      if (!imgItems.length) { ws.classList.add('hidden'); clearBtn.classList.add('hidden'); return; }
-      ws.classList.remove('hidden'); clearBtn.classList.remove('hidden');
-      document.getElementById('imgCountLabel').textContent = `${imgItems.length} gambar dipilih`;
-      grid.innerHTML = imgItems.map((item, idx) => `
-        <div data-id="${item.id}" class="relative group rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 shadow-sm cursor-grab active:cursor-grabbing">
-          <div class="aspect-[3/4] rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800">
-            <img src="${item.url}" alt="${item.name}" class="w-full h-full object-cover" />
-          </div>
-          <div class="mt-1.5 flex items-center justify-between gap-1 px-0.5">
-            <span class="text-[11px] font-bold text-fuchsia-600 dark:text-fuchsia-400">#${idx + 1}</span>
-            <span class="text-[11px] text-slate-500 truncate flex-1">${item.name}</span>
-          </div>
-          <button onclick="removeImgItem('${item.id}')" class="absolute top-3 right-3 p-1.5 rounded-lg bg-slate-900/70 text-white hover:bg-rose-600 transition opacity-0 group-hover:opacity-100">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>`).join('');
+      const ws = document.getElementById('imgWorkspace'), grid = document.getElementById('imgGrid'), cb = document.getElementById('imgClearBtn');
+      if (!imgItems.length) { ws.classList.add('hidden'); cb.classList.add('hidden'); return; }
+      ws.classList.remove('hidden'); cb.classList.remove('hidden');
+      document.getElementById('imgCountLabel').textContent = `${imgItems.length} gambar`;
+      grid.innerHTML = imgItems.map((it, i) => `<div data-id="${it.id}" class="relative rounded-xl bg-white dark:bg-slate-900 border p-2 cursor-grab"><div class="aspect-[3/4] rounded overflow-hidden"><img src="${it.url}" class="w-full h-full object-cover"/></div><div class="text-[11px] mt-1 truncate">#${i+1} ${it.name}</div><button onclick="imgItems=imgItems.filter(x=>x.id!=='${it.id}');renderImgGrid()" class="absolute top-2 right-2 p-1 rounded bg-black/60 text-white"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div>`).join('');
       lucide.createIcons();
       if (imgSortable) imgSortable.destroy();
-      imgSortable = Sortable.create(grid, { animation: 150, ghostClass: 'sortable-ghost', onEnd: () => { imgItems = Array.from(grid.children).map(el => imgItems.find(i => i.id === el.dataset.id)); renderImgGrid(); } });
+      imgSortable = Sortable.create(grid, { animation: 150, onEnd: () => { imgItems = Array.from(grid.children).map(el => imgItems.find(x => x.id === el.dataset.id)); renderImgGrid(); } });
     }
-    function removeImgItem(id) { const t = imgItems.find(i => i.id === id); if (t) URL.revokeObjectURL(t.url); imgItems = imgItems.filter(i => i.id !== id); renderImgGrid(); }
-    function clearImgList() { imgItems.forEach(i => URL.revokeObjectURL(i.url)); imgItems = []; renderImgGrid(); }
-
-    async function convertToPngBytes(file) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas'); canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
-          canvas.getContext('2d').drawImage(img, 0, 0);
-          canvas.toBlob(async blob => blob ? resolve(await blob.arrayBuffer()) : reject(new Error('Blob failed')), 'image/png');
-        };
-        img.onerror = reject; img.src = URL.createObjectURL(file);
-      });
-    }
-
+    function clearImgList() { imgItems = []; renderImgGrid(); }
     async function executeImgToPdf() {
-      if (!imgItems.length) return showToast('Tambahkan minimal 1 gambar.', 'info');
-      const sizeMode = document.getElementById('imgPageSize').value, orientation = document.getElementById('imgOrientation').value, margin = parseInt(document.getElementById('imgMargin').value, 10) || 0;
-      showLoading('Mengonversi gambar ke PDF...', 'Menyiapkan halaman...', 15);
+      if (!imgItems.length) return;
+      const sm = document.getElementById('imgPageSize').value, ori = document.getElementById('imgOrientation').value, mg = parseInt(document.getElementById('imgMargin').value, 10) || 0;
+      showLoading('Membuat PDF...', '', 20);
       try {
-        const pdfDoc = await PDFLib.PDFDocument.create();
-        for (let i = 0; i < imgItems.length; i++) {
-          const item = imgItems[i], rawBytes = await item.file.arrayBuffer();
-          const embedded = item.file.type === 'image/jpeg' ? await pdfDoc.embedJpg(rawBytes) : item.file.type === 'image/png' ? await pdfDoc.embedPng(rawBytes) : await pdfDoc.embedPng(await convertToPngBytes(item.file));
-          let pageW, pageH;
-          if (sizeMode === 'fit') { pageW = embedded.width + margin * 2; pageH = embedded.height + margin * 2; }
-          else { const sizes = { a4: [595.28, 841.89], f4: [609.45, 935.43] }; [pageW, pageH] = orientation === 'portrait' ? sizes[sizeMode] : [sizes[sizeMode][1], sizes[sizeMode][0]]; }
-          const page = pdfDoc.addPage([pageW, pageH]), scale = Math.min((pageW - margin * 2) / embedded.width, (pageH - margin * 2) / embedded.height);
-          const drawW = embedded.width * scale, drawH = embedded.height * scale;
-          page.drawImage(embedded, { x: (pageW - drawW) / 2, y: (pageH - drawH) / 2, width: drawW, height: drawH });
-          updateLoading(15 + Math.round(((i + 1) / imgItems.length) * 80), `Memproses gambar ${i + 1}/${imgItems.length}`);
+        const doc = await PDFLib.PDFDocument.create();
+        for (const it of imgItems) {
+          const b = await it.file.arrayBuffer();
+          const emb = it.file.type === 'image/jpeg' ? await doc.embedJpg(b) : await doc.embedPng(b);
+          let pw, ph;
+          if (sm === 'fit') { pw = emb.width + mg*2; ph = emb.height + mg*2; }
+          else { const sz = { a4:[595.28,841.89], f4:[609.45,935.43] }; [pw,ph] = ori==='portrait'?sz[sm]:[sz[sm][1],sz[sm][0]]; }
+          const p = doc.addPage([pw, ph]), sc = Math.min((pw-mg*2)/emb.width, (ph-mg*2)/emb.height);
+          p.drawImage(emb, { x:(pw-emb.width*sc)/2, y:(ph-emb.height*sc)/2, width:emb.width*sc, height:emb.height*sc });
         }
-        let name = (document.getElementById('imgOutputName').value || 'Djangkos-Gambar.pdf').trim();
-        if (!name.toLowerCase().endsWith('.pdf')) name += '.pdf';
-        downloadBlob(new Blob([await pdfDoc.save()], { type: 'application/pdf' }), name);
-        showToast('Berhasil! PDF dari gambar telah diunduh.');
-      } catch (err) { showToast('Gagal mengonversi gambar ke PDF.', 'error'); } finally { hideLoading(); }
+        downloadBlob(new Blob([await doc.save()], { type: 'application/pdf' }), document.getElementById('imgOutputName').value || 'Djangkos-Gambar.pdf');
+        showToast('PDF berhasil dibuat!');
+      } catch { showToast('Gagal membuat PDF.', 'error'); } finally { hideLoading(); }
     }
 
-    // 4. ORGANIZE & ROTATE PDF
+    // 7. ORGANIZE & ROTATE
     let orgBytes = null, orgPages = [], orgSortable = null;
     bindDropzone('orgDropzone', 'orgInput', async (files) => {
-      const file = files[0];
-      if (!file || (!file.type.includes('pdf') && !file.name.toLowerCase().endsWith('.pdf'))) return showToast('Harap pilih 1 file PDF.', 'error');
-      showLoading('Merender halaman PDF...', file.name, 15);
+      const file = files[0]; if (!file) return;
+      showLoading('Merender halaman...', '', 20);
       try {
         orgBytes = await file.arrayBuffer();
-        const pdfJsDoc = await pdfjsLib.getDocument({ data: orgBytes.slice(0) }).promise;
+        const doc = await pdfjsLib.getDocument({ data: orgBytes.slice(0) }).promise;
         orgPages = [];
-        for (let p = 1; p <= pdfJsDoc.numPages; p++) {
-          const page = await pdfJsDoc.getPage(p), viewport = page.getViewport({ scale: 0.45 });
-          const canvas = document.createElement('canvas'); canvas.width = viewport.width; canvas.height = viewport.height;
-          await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
-          orgPages.push({ id: crypto.randomUUID(), originalIndex: p - 1, rotation: 0, thumb: canvas.toDataURL('image/jpeg', 0.8) });
-          updateLoading(15 + Math.round((p / pdfJsDoc.numPages) * 80), `Merender halaman ${p}/${pdfJsDoc.numPages}`);
+        for (let p = 1; p <= doc.numPages; p++) {
+          const page = await doc.getPage(p), vp = page.getViewport({ scale: 0.4 });
+          const cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+          await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+          orgPages.push({ id: crypto.randomUUID(), originalIndex: p - 1, rotation: 0, thumb: cv.toDataURL('image/jpeg', 0.8) });
         }
         document.getElementById('orgDropzone').classList.add('hidden');
         document.getElementById('orgWorkspace').classList.remove('hidden');
         document.getElementById('orgTopActions').classList.remove('hidden');
-        renderOrgGrid(); showToast(`${orgPages.length} halaman siap diatur!`);
-      } catch (err) { showToast('Gagal memuat file PDF.', 'error'); } finally { hideLoading(); }
+        renderOrgGrid();
+      } catch { showToast('Gagal memuat PDF.', 'error'); } finally { hideLoading(); }
     });
-
     function renderOrgGrid() {
-      const grid = document.getElementById('orgGrid');
-      document.getElementById('orgStats').textContent = `${orgPages.length} halaman tersisa`;
-      grid.innerHTML = orgPages.map((p, idx) => `
-        <div data-id="${p.id}" class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2.5 shadow-sm flex flex-col gap-2 cursor-grab active:cursor-grabbing hover:border-cyan-400 transition">
-          <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 flex items-center justify-center p-1">
-            <img src="${p.thumb}" alt="Hal ${p.originalIndex + 1}" class="max-w-full max-h-full object-contain rounded shadow transition-transform duration-200" style="transform: rotate(${p.rotation}deg);" />
-          </div>
-          <div class="flex items-center justify-between px-1">
-            <span class="text-xs font-bold text-cyan-600 dark:text-cyan-400">Hal. ${idx + 1}</span>
-            <div class="flex items-center gap-1">
-              <button onclick="rotateOrgPage('${p.id}', -90)" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" title="Putar Kiri 90°"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button>
-              <button onclick="rotateOrgPage('${p.id}', 90)" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" title="Putar Kanan 90°"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i></button>
-              <button onclick="deleteOrgPage('${p.id}')" class="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/15 text-rose-500" title="Hapus Halaman"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-            </div>
-          </div>
-        </div>`).join('');
+      const g = document.getElementById('orgGrid');
+      document.getElementById('orgStats').textContent = `${orgPages.length} halaman`;
+      g.innerHTML = orgPages.map((p, i) => `<div data-id="${p.id}" class="rounded-2xl bg-white dark:bg-slate-900 border p-2.5 flex flex-col gap-2 cursor-grab"><div class="aspect-[3/4] rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center p-1"><img src="${p.thumb}" class="max-w-full max-h-full object-contain transition-transform" style="transform:rotate(${p.rotation}deg)"/></div><div class="flex items-center justify-between text-xs"><span class="font-bold text-cyan-600">Hal. ${i+1}</span><div class="flex gap-1"><button onclick="rotateOrgPage('${p.id}',-90)" class="p-1"><i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i></button><button onclick="rotateOrgPage('${p.id}',90)" class="p-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i></button><button onclick="deleteOrgPage('${p.id}')" class="p-1 text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></div></div>`).join('');
       lucide.createIcons();
       if (orgSortable) orgSortable.destroy();
-      orgSortable = Sortable.create(grid, { animation: 150, ghostClass: 'sortable-ghost', onEnd: () => { orgPages = Array.from(grid.children).map(el => orgPages.find(p => p.id === el.dataset.id)); renderOrgGrid(); } });
+      orgSortable = Sortable.create(g, { animation: 150, onEnd: () => { orgPages = Array.from(g.children).map(el => orgPages.find(x => x.id === el.dataset.id)); renderOrgGrid(); } });
     }
     function rotateOrgPage(id, deg) { const p = orgPages.find(x => x.id === id); if (p) { p.rotation = (p.rotation + deg + 360) % 360; renderOrgGrid(); } }
     function rotateAllOrg(deg) { orgPages.forEach(p => p.rotation = (p.rotation + deg + 360) % 360); renderOrgGrid(); }
-    function deleteOrgPage(id) { if (orgPages.length <= 1) return showToast('Minimal harus tersisa 1 halaman.', 'info'); orgPages = orgPages.filter(p => p.id !== id); renderOrgGrid(); }
+    function deleteOrgPage(id) { if (orgPages.length <= 1) return; orgPages = orgPages.filter(x => x.id !== id); renderOrgGrid(); }
     function resetOrganize() { orgBytes = null; orgPages = []; document.getElementById('orgWorkspace').classList.add('hidden'); document.getElementById('orgTopActions').classList.add('hidden'); document.getElementById('orgDropzone').classList.remove('hidden'); }
-
     async function executeOrganize() {
       if (!orgBytes || !orgPages.length) return;
-      showLoading('Menyimpan PDF baru...', 'Menerapkan urutan & rotasi halaman...', 30);
+      showLoading('Menyimpan PDF...', '', 30);
       try {
-        const srcDoc = await PDFLib.PDFDocument.load(orgBytes, { ignoreEncryption: true });
-        const outDoc = await PDFLib.PDFDocument.create();
-        for (let i = 0; i < orgPages.length; i++) {
-          const item = orgPages[i], [copied] = await outDoc.copyPages(srcDoc, [item.originalIndex]);
-          if (item.rotation !== 0) copied.setRotation(PDFLib.degrees((copied.getRotation().angle + item.rotation) % 360));
-          outDoc.addPage(copied); updateLoading(30 + Math.round(((i + 1) / orgPages.length) * 65));
+        const src = await PDFLib.PDFDocument.load(orgBytes, { ignoreEncryption: true });
+        const out = await PDFLib.PDFDocument.create();
+        for (const it of orgPages) {
+          const [cp] = await out.copyPages(src, [it.originalIndex]);
+          if (it.rotation) cp.setRotation(PDFLib.degrees((cp.getRotation().angle + it.rotation) % 360));
+          out.addPage(cp);
         }
-        let name = (document.getElementById('orgOutputName').value || 'Djangkos-Teratur.pdf').trim();
-        if (!name.toLowerCase().endsWith('.pdf')) name += '.pdf';
-        downloadBlob(new Blob([await outDoc.save()], { type: 'application/pdf' }), name);
-        showToast('Berhasil! PDF baru telah disimpan & diunduh.');
-      } catch (err) { showToast('Gagal menyimpan PDF baru.', 'error'); } finally { hideLoading(); }
+        downloadBlob(new Blob([await out.save()], { type: 'application/pdf' }), document.getElementById('orgOutputName').value || 'Djangkos-Teratur.pdf');
+        showToast('PDF baru berhasil disimpan!');
+      } catch { showToast('Gagal menyimpan PDF.', 'error'); } finally { hideLoading(); }
     }
 
     initTheme();
